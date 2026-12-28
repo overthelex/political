@@ -42,11 +42,16 @@ def estimate(a, claims, extra_job_losses=0.0, replacement=0.5, weeks=26, case="c
         base = a["caseload"]["high"] * (replacement / 0.5) ** e
     else:
         base = a["caseload"]["low"]          # nobody claims because the benefit is larger
+    # Universal Credit saved: today's share for people who claim already, a higher one for the extra people
+    o = a["offsets"]
+    uc = o["uc_share_today"]
+    if case == "central" and base > observed:
+        uc = (observed * uc + (base - observed) * o["uc_share_extra"]) / base
     growth = (today + extra_job_losses) / today
     scale = growth * paid_weeks(claims, weeks) / paid_weeks(claims, 26)
     caseload = base * scale
     gross = caseload * 52 * award * replacement / 0.5
-    net = gross * (1 - a["offsets"]["uc_share"][case]) - a["offsets"]["jsa_spending"] * scale
+    net = gross * (1 - uc) - o["jsa_spending"] * scale
     return {"job_losses": today * growth, "caseload": caseload, "gross": gross, "net": net}
 
 
@@ -80,7 +85,10 @@ def report(a, claims):
         out.append("| %s | %s | %s | %s | %s | %s to %s |" % (
             n, k(r["job_losses"]), k(r["caseload"]), bn(r["gross"]), bn(r["net"]), bn(lo["net"]), bn(hi["net"])))
     out += ["", "Net = after savings on Universal Credit and Jobseeker's Allowance. The low end is today's paid Jobseeker's "
-            "Allowance caseload with no extra claims; the high end is the Fabian Society's caseload."
+            "Allowance caseload with no extra claims; the high end is the Fabian Society's caseload, with Universal Credit "
+            "savings no larger than today's. In March 2026 only 11% of people on Jobseeker's Allowance in England and Wales "
+            "also received Universal Credit, so replacing their benefit saves little. The central case assumes more overlap "
+            "among the extra people who would claim."
             " AI losses are added to today's redundancies; no new jobs "
             "are credited. The first three AI rows use the peak year of scenarios by the Tony Blair Institute: about 60,000 "
             "extra redundancies in the mid-2040s, 100,000 around 2040, 274,000 in the mid-2030s. The stress test is ours: "
@@ -118,15 +126,16 @@ def report(a, claims):
             "| Press reports, December 2026 | about half of pay, 6 months | not given | over 1 |", "",
             "The caseload is a fair check on the Fabian Society's other option, 170,000 people when Universal Credit claimants "
             "get no extra reward: ours starts from claims records and a US study, theirs from a household survey. The net costs "
-            "are not independent, because the Universal Credit savings come from the Fabian and Think Labour papers. The Fabian "
+            "are not fully independent, because the Universal Credit savings for extra claimants come from the Fabian and Think Labour papers. The Fabian "
             "figure in the table is higher mainly because many Universal Credit claimants would also claim; if the "
             "government chooses that route, use it, not ours.", "",
             "## Main gaps", "",
             "- How many more people would claim a larger benefit. This moves the cost most. The only direct measurement is "
             "American and covers much smaller changes.",
             "- The AI scenarios describe peak years well ahead. In June 2026 about half of firms told the ONS that AI had not changed their headcount, and under 7% in any size group reported a cut. Costs in the next few years would be nearer the first row.",
-            "- The claims data include people who left work for other reasons, and people who get National Insurance credits only. "
-            "They cannot be separated in the published tables.",
+            "- The claims data include people who left work for other reasons, and a few who get National Insurance credits only "
+            "(under 3% had a nil payment in March 2026; the amount was unknown for another 10%).",
+            "- How far the extra claimants would overlap with Universal Credit. If no more than today, the cost is near the high end.",
             "- Claims are assumed to grow in step with redundancies.",
             "- Pay of the people affected. Office jobs exposed to AI may pay more or less than the average used here.",
             "- Effect of training on work and pay is not included, so this shows costs, not value for money.",

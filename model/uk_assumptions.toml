@@ -29,9 +29,10 @@ source = "McQuillan and Moore, November 2025, Washington State: 4.7% more people
 
 [offsets]
 jsa_spending = 314.9e6                    # DWP benefit tables, autumn 2026, 2026/27 forecast; replaced by the new benefit
-uc_share = { low = 0.425, central = 0.39, high = 0.36 }  # Universal Credit saved per pound of the new benefit
-status = "derived"
-source = "Low cost case: Think Labour 2026, 5.1bn of 12.0bn. High cost case: Fabian Society 2023, 170,000 people at 260 a week, 1.3bn net, less 170m of JSA. Central: the midpoint. Both are modelled on household surveys. For comparison, Fabian find that 48% of people eligible for JSA receive Universal Credit"
+uc_share_today = 0.111                    # people on Jobseeker's Allowance who also get Universal Credit, March 2026
+uc_share_extra = 0.39                     # Universal Credit saved per pound paid to the extra people a larger benefit attracts
+status = "sourced (today), derived (extra)"
+source = "Today: DWP Stat-Xplore, Benefit Combinations, England and Wales, 7,940 of 71,505 people (data/uk/jsa_uc_overlap_2026-03.csv). It is a share of people, used as a share of money; savings cannot be much larger, because only these people have Universal Credit to lose, and may be smaller. Extra: midpoint of 0.36 (Fabian Society 2023: 170,000 people at 260 a week, 1.3bn net, less 170m of JSA) and 0.425 (Think Labour 2026: 5.1bn of 12.0bn), both modelled on household surveys. Extra claimants should overlap more, because Jobseeker's Allowance is taken off Universal Credit pound for pound, so people on Universal Credit have little reason to claim it today. High cost case: today's share for everyone"
 
 # Extra redundancies a year caused by AI, in the peak year of each scenario.
 [displacement]

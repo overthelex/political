@@ -14,15 +14,15 @@ The case below is half of previous pay for six months, the design reported in th
 
 | AI job losses | Redundancies a year | People on the benefit | Net cost a year | Range |
 |---|---|---|---|---|
-| Today, none added | 482,000 | 148,000 | £1.2bn | £0.2bn to £1.5bn |
-| Best guess, peak around 2040 | 582,000 | 178,000 | £1.4bn | £0.3bn to £1.8bn |
-| Worst case, peak in the mid-2030s | 756,000 | 232,000 | £1.8bn | £0.3bn to £2.3bn |
+| Today, none added | 482,000 | 148,000 | £1.5bn | £0.5bn to £2.2bn |
+| Best guess, peak around 2040 | 582,000 | 178,000 | £1.8bn | £0.6bn to £2.6bn |
+| Worst case, peak in the mid-2030s | 756,000 | 232,000 | £2.3bn | £0.8bn to £3.4bn |
 
-The two AI scenarios are the Tony Blair Institute's. [1] The number of people starts from Jobseeker's Allowance claims that ended in 2025, about 70,000 people at a time over six months, and roughly doubles because a larger benefit attracts more claims. [6] The low end assumes no such effect. Net cost is after savings on Universal Credit and Jobseeker's Allowance. Design moves the cost more than AI does: at 80% of pay, today's figure would be £2.9bn. Published estimates for other designs run from £0.9bn (Resolution Foundation, six-month version) to £1.8bn (Fabian Society) and £4.0bn (Think Labour). [2]
+The two AI scenarios are the Tony Blair Institute's. [1] The number of people starts from Jobseeker's Allowance claims that ended in 2025, about 70,000 people at a time over six months, and roughly doubles because a larger benefit attracts more claims. [6] The low end assumes no such effect. Net cost is after savings on Jobseeker's Allowance and Universal Credit. The second is small for people who claim today: only 11% of them also get Universal Credit. [8] Design moves the cost more than AI does: at 80% of pay, today's figure would be £3.4bn. Published estimates for other designs run from £0.9bn (Resolution Foundation, six-month version) to £1.8bn (Fabian Society) and £4.0bn (Think Labour). [2]
 
 ## Training places
 
-In the worst case, between 58,000 and 93,000 displaced people a year would train, if they behave like people made redundant in Scotland, where 21% to 34% trained afterwards. [7] All Skills Bootcamps in England had 60,410 starts in 2023-24. [3] Their course fees would be about £0.1bn to £0.3bn a year. If everyone made redundant trained at the same rate, fees would be about £0.3bn to £0.9bn, against £1.8bn for the insurance.
+In the worst case, between 58,000 and 93,000 displaced people a year would train, if they behave like people made redundant in Scotland, where 21% to 34% trained afterwards. [7] All Skills Bootcamps in England had 60,410 starts in 2023-24. [3] Their course fees would be about £0.1bn to £0.3bn a year. If everyone made redundant trained at the same rate, fees would be about £0.3bn to £0.9bn, against £2.3bn for the insurance.
 
 ## Why the start date matters
 
@@ -34,7 +34,7 @@ Weeks of a 16-week course left without insurance income:
 | When the job ends | 3 | 0 |
 | 13 weeks after the job ends | 16 | 3 |
 
-In a large US study, trainees typically enrolled near the end of the third month. I found no UK figure. Notice periods give some room, but not to everyone. The statutory minimum is one week for people with under two years in the job, and rises to 12 weeks only after 12 years. [4]
+In a large US study, trainees typically enrolled near the end of the third month. I found no UK figure, but over half of the Jobseeker's Allowance claimants in a small DWP study said they had put off claiming, by several months. [8] Notice periods give some room, but not to everyone. The statutory minimum is one week for people with under two years in the job, and rises to 12 weeks only after 12 years. [4]
 
 ## Recommendations
 
@@ -46,7 +46,7 @@ In a large US study, trainees typically enrolled near the end of the third month
 ## What is not known
 
 - **How many more people would claim a larger benefit.** This moves the cost most. The one direct measurement I found is American and covers much smaller changes. A Fabian Society model reaches a similar number, 170,000.
-- **How much would be saved on other benefits.** I used two published UK models. The government does not publish how many people receive both benefits.
+- **How much would be saved on Universal Credit.** Today's overlap is published, but a larger benefit would attract more people who have Universal Credit. For them I used two published UK models.
 - **How many jobs AI will displace, and when.** The scenarios describe years well ahead. Other UK forecasts range from one to over four million jobs in total, and by June 2026 under 7% of firms in any size group had told the ONS that AI had cut their headcount.
 - **Whether training pays for itself here.** The estimate covers costs only.
 
@@ -54,6 +54,6 @@ Please read the figures as orders of magnitude, not a forecast. The model and it
 
 ## Sources
 
-[1] Tony Blair Institute, *The Impact of AI on the Labour Market*. [2] Resolution Foundation, *From safety net to springboard*, 2023; Fabian Society, *In time of need*, 2023; Think Labour, *Pay It, See It, Get It*, 2026. [3] Department for Education, Skills Bootcamps statistics, 2023-24. [4] GOV.UK, *Redundancy: your rights*; Mathematica for the US Department of Labor, 2017. [5] DWP research report 1161, November 2026. [6] ONS Nomis, 2025; McQuillan and Moore, 2025. [7] PACE Client Experience Surveys, 2022 and 2024. Forecasts: IPPR, 2024; NFER, 2025. Redundancies: ONS, year to September 2026. Method and code: github.com/overthelex/political, folder model/.
+[1] Tony Blair Institute, *The Impact of AI on the Labour Market*. [2] Resolution Foundation, *From safety net to springboard*, 2023; Fabian Society, *In time of need*, 2023; Think Labour, *Pay It, See It, Get It*, 2026. [3] Department for Education, Skills Bootcamps statistics, 2023-24. [4] GOV.UK, *Redundancy: your rights*; Mathematica for the US Department of Labor, 2017. [5] DWP research report 1161, November 2026. [6] ONS Nomis, 2025; McQuillan and Moore, 2025. [7] PACE Client Experience Surveys, 2022 and 2024. [8] DWP Stat-Xplore, England and Wales, March 2026; DWP, *A qualitative study with contributory benefit customers and staff*, September 2026. Forecasts: IPPR, 2024; NFER, 2025. Redundancies: ONS, year to September 2026. Method and code: github.com/overthelex/political, folder model/.
 
 *The views are the author's own. Prepared with the help of Claude, an AI system made by Anthropic.*

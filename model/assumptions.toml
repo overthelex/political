@@ -1,0 +1,60 @@
+# Every number the model uses that is not read from data.
+# status = "placeholder": chosen to make the model run; not an estimate, must be replaced.
+# status = "sourced": taken from the named source; check the source before citing.
+
+[exposure]
+measure = "dv_rating_beta"   # column of data/exposure/occ_level.csv
+status = "sourced"
+source = "Eloundou et al. 2023, GPT-4 ratings, beta definition"
+
+# Displacement scenarios.
+# intensity: share of exposed work that has become job loss by the end of the horizon.
+# midpoint_year, steepness: logistic adoption curve, years from the start.
+[scenarios.low]
+intensity = 0.05
+horizon_years = 10
+midpoint_year = 6.0
+steepness = 0.8
+status = "placeholder"
+source = "none: illustrative lower case"
+
+[scenarios.mid]
+intensity = 0.15
+horizon_years = 10
+midpoint_year = 5.0
+steepness = 0.9
+status = "placeholder"
+source = "none: illustrative middle case"
+
+[scenarios.high]
+intensity = 0.40
+horizon_years = 10
+midpoint_year = 3.0
+steepness = 1.2
+status = "placeholder"
+source = "none: illustrative upper case"
+
+# Job search after displacement.
+[reemployment]
+weekly_exit_rate = 0.035          # chance per week that an unemployed person finds work
+weekly_exit_rate_trained = 0.060  # same, after completing training
+status = "placeholder"
+source = "none: to be calibrated on BLS unemployment duration data"
+
+# Regular unemployment insurance, national averages.
+[unemployment_insurance]
+replacement_rate = 0.40
+max_weekly_benefit = 500.0
+max_weeks = 26
+recipiency_rate = 0.30            # share of the unemployed who receive benefits
+status = "placeholder"
+source = "none: to be replaced with Department of Labor UI data summary figures"
+
+# Training programme, to be replaced by the training-plan numbers (AIWORK-10, AIWORK-11).
+[training]
+weeks = 12
+cost_per_trainee = 8000.0
+take_up = 0.25                    # share of displaced workers who enrol
+completion_rate = 0.70
+status = "placeholder"
+source = "none: to be replaced by the costed training plan"

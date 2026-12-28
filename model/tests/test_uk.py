@@ -3,24 +3,40 @@ import pytest
 from aiwork import uk
 
 A = uk.load()
+C = uk.load_claims()
 
 
-def test_gross_cost_by_hand():
-    a = {"labour_market": {"redundancies_per_quarter": [25, 25, 25, 25], "employees": 1000},
-         "claims": {"eligible_and_claiming": {"central": 0.5}, "weekly_exit_rate": {"central": 0.0}},
-         "benefit": {"award_at_half_pay": 200.0}, "offsets": {"net_share": {"central": 0.4}}}
-    r = uk.estimate(a, extra_job_losses=20, replacement=0.8, weeks=10)
-    assert r["claims"] == 60
-    assert r["gross"] == pytest.approx(60 * 10 * 320)
-    assert r["net"] == pytest.approx(60 * 10 * 320 * 0.4)
+def test_paid_weeks_by_hand():
+    c = [(2, 4, 10), (26, 39, 30)]
+    assert uk.paid_weeks(c, 26) == pytest.approx((10 * 3 + 30 * 26) / 40)
+    assert uk.paid_weeks(c, 13) == pytest.approx((10 * 3 + 30 * 13) / 40)
+
+
+def test_claims_file():
+    assert all(a >= 1 and b <= 260 for a, b, _ in C)
+    # total less the two groups left out; the source rounds each figure to 5
+    assert sum(n for _, _, n in C) == pytest.approx(431955 - 153815 - 11750, abs=10)
+
+
+def test_cost_by_hand():
+    a = {"labour_market": {"redundancies_per_quarter": [25] * 4}, "benefit": {"award_at_half_pay": 200.0},
+         "offsets": {"net_share": {"central": 0.4}}}
+    r = uk.estimate(a, [(8, 12, 520)], extra_job_losses=50, replacement=0.8)
+    assert r["caseload"] == pytest.approx(150)
+    assert r["gross"] == pytest.approx(150 * 52 * 320)
+    assert r["net"] == pytest.approx(150 * 52 * 320 * 0.4)
 
 
 def test_cost_rises_with_losses_length_and_rate():
-    base = uk.estimate(A)["net"]
-    assert uk.estimate(A, extra_job_losses=1e5)["net"] > base
-    assert uk.estimate(A, weeks=13)["net"] < base
-    assert uk.estimate(A, replacement=0.8)["net"] == pytest.approx(base * 1.6)
-    assert uk.estimate(A, case="low")["net"] < base < uk.estimate(A, case="high")["net"]
+    base = uk.estimate(A, C)["net"]
+    assert uk.estimate(A, C, extra_job_losses=1e5)["net"] > base
+    assert uk.estimate(A, C, weeks=13)["net"] < base
+    assert uk.estimate(A, C, replacement=0.8)["net"] == pytest.approx(base * 1.6)
+    assert uk.estimate(A, C, case="low")["net"] < base < uk.estimate(A, C, case="high")["net"]
+
+
+def test_central_caseload_is_near_the_observed_stock():
+    assert 56e3 < uk.estimate(A, C)["caseload"] < 81e3
 
 
 def test_extra_losses():

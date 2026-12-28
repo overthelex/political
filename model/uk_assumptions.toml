@@ -5,24 +5,25 @@
 employees = 29.951e6                      # ONS MGRN, average of 4 quarters to September 2026
 redundancies_per_quarter = [133e3, 113e3, 114e3, 122e3]  # ONS BEAO: three months to Dec 2025, Mar, Jun, Sep 2026
 average_weekly_pay = 762.0                # ONS KAB9, October 2026, total pay
-jsa_caseload = 63e3                       # DWP benefit tables, autumn 2026, table 1c, 2026/27 forecast
 status = "sourced"
 
-[claims]
-eligible_and_claiming = { low = 0.50, central = 0.64, high = 0.80 }  # share of redundancies that become a claim
-weekly_exit_rate = { low = 0.060, central = 0.045, high = 0.030 }    # chance per week of leaving the benefit
-status = "placeholder"
-source = "Judgement. 0.030 is what ONS unemployment durations imply (921,000 of 1,687,000 unemployed for up to 6 months, three months to September 2026); people made redundant tend to have recent work, so the central rate is faster. The central pair was set by us, then compared with the Resolution Foundation caseload"
+# People on the benefit at one time, six-month design, today's labour market.
+# The central case is computed from data/uk: claims that ended in 2025, by length.
+[caseload]
+low = 56e3                                # paid Jobseeker's Allowance today: DWP benefit tables, autumn 2026, table 1c, 2025/26
+high = 170e3                              # Fabian Society 2023: caseload at 50% of pay, because more people claim a larger benefit
+status = "sourced"
+source = "Central: claims of one week or less are left out (probably withdrawn or refused), as are claims recorded as over 260 weeks (probably old records); longer claims are cut at 26 weeks"
 
 [benefit]
-award_at_half_pay = 320.0                 # average weekly award at 50% of previous pay
+award_at_half_pay = 316.9                 # average weekly award at 50% of previous pay
 status = "derived"
-source = "Fabian Society 2023: modelled average award of 260 a week at 50% with a cap of 30,000 a year (2022/23), raised by our rounded 23% for pay growth since then"
+source = "Fabian Society 2023: modelled average award of 260 a week at 50% with a cap of 30,000 a year (2022/23), raised by growth in average pay (ONS KAB9) from 2022/23 to October 2026"
 
 [offsets]
-net_share = { low = 0.33, central = 0.50, high = 0.60 }  # net cost / gross cost, after savings on Universal Credit and JSA
+net_share = { low = 0.33, central = 0.45, high = 0.57 }  # net cost / gross cost, after savings on Universal Credit and JSA
 status = "derived"
-source = "Think Labour 2026: 4.0 net of 12.0 gross = 0.33. High end: our reading of the Resolution Foundation 2023 result (0.87bn net for 93,000 people at an assumed 300 a week). Central: between them"
+source = "Low: Think Labour 2026, 4.0 net of 12.0 gross. High: Fabian Society 2023, 1.3bn net for 170,000 people at 260 a week (their option without extra reward in Universal Credit). Central: the midpoint, our choice"
 
 # Extra redundancies a year caused by AI, in the peak year of each scenario.
 [displacement]

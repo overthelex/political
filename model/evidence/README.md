@@ -53,3 +53,21 @@ Microsoft's AI applicability score comes from real Copilot conversations; the El
 - Rank correlation 0.72.
 - Of the 191 retraining targets (Eloundou 0.50 or more), 118 are also in Microsoft's top 191. They hold 26.2 of the 41.2 million jobs.
 - Paralegals, the group proposed for the pilot course, are a target on the first measure (0.53) but rank about 655th of 771 on the second (0.06). The choice of pilot occupation needs evidence beyond one score.
+
+## 5. AI companies: receipts, investment, advertising, profits
+
+US receipts from AI services, annual rate in late 2026:
+
+| Seller | US figure used | Basis |
+|---|---|---|
+| Anthropic | $57 billion | [Prospectus of 19 November 2026](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm): run rate about $81 billion on 31 October 2026; 70.6% of January-September revenue from US customers ($23.5 of $33.2 billion). Reported revenue for July-September: $17.0 billion |
+| OpenAI | $30 billion | [Press](https://finance.yahoo.com/technology/ai/articles/openai-projects-70-billion-annualized-113114847.html): annual rate near $50 billion in autumn 2026; no public filing. The 60% US share is a guess |
+| Everyone else (Google, Microsoft, xAI and others) | $20 billion | A guess: none of them reports sales of AI models separately |
+
+Run rate is a company metric, not audited revenue. Some sales may be counted twice where one company resells another's model; the Schatz bill deducts resale. Disclosure: the assistant that helped build this model, Claude, is made by Anthropic.
+
+Investment: Microsoft, Alphabet, Amazon, Meta, Oracle and CoreWeave spent $737 billion in the last twelve months (`data/sec/`); the AI segment of [SpaceX](https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm) spent $7.7 billion in January-March 2026, or $31 billion a year. Of the $768 billion, 80% is taken as US (Alphabet has 77% of its long-lived assets in the US, Meta 88% at the end of 2025) and 85% as data centers (a guess, mainly for Amazon's warehouses): about $520 billion. Four profitable companies hold 80% of the total. Equipment share of 60%: servers against buildings are 64 to 36 at Meta and 53 to 47 at Amazon.
+
+US digital advertising in 2025: Google about $141 billion (48% of $294.7 billion), Meta about $79 billion (40% of $196.2 billion, Canada included), Amazon about $47 billion (68% of $68.6 billion). Together about $267 billion, 91% of the IAB/PwC total of $294.6 billion. Each US share is the company's share of revenue in the US, not of advertising alone (for Meta, January-September 2026).
+
+Profits above 40% of receipts, last twelve months: Nvidia $94 billion, Microsoft $25 billion, Broadcom $12 billion, AppLovin $3 billion, Palantir under $1 billion. Alphabet, Meta, Amazon, Oracle and Apple are below 40%. Operating income stands in for taxable income, which is not public and is usually lower.

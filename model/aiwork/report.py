@@ -3,6 +3,8 @@
 Plain arithmetic on one set of assumptions (well under a second). The ranges (many draws of the
 assumptions) are a separate job for the servers.
 """
+import copy
+
 from . import bills, data, scenarios
 
 
@@ -32,6 +34,13 @@ def run():
         unemp = bills.unemployment_path(displaced, a)
         out["scenarios"][name] = {"displaced": displaced, "unemployment_peak": max(unemp),
                                   "bills": {k: bills.score(b, displaced, wage, average_wage, a) for k, b in all_bills.items()}}
+    # Revenue that hangs on the growth of AI receipts, middle scenario, one total per growth case.
+    d = out["scenarios"]["mid"]["displaced"]
+    out["growth"] = {}
+    for g in a["ai_industry"]["receipts_growth_cases"]:
+        b = copy.deepcopy(a)
+        b["ai_industry"]["receipts_growth"] = g
+        out["growth"][g] = {k: bills.score(all_bills[k], d, wage, average_wage, b)["revenue_total"] for k in ("schatz", "casar")}
     return out, all_bills, a
 
 
@@ -43,7 +52,7 @@ def write(path=data.ROOT / "results" / "point_estimates.md"):
     out, all_bills, a = run()
     m = out["meta"]
     L = ["# Point estimates: six bills, three scenarios", "",
-         "**Illustrative only.** The size of displacement and the training figures now come from published sources, but AI receipts and their growth, which drive most revenue figures, are still unverified, and each bill is scored only in part (see \"Not scored\"). Do not cite these figures. They show that the model runs end to end and what it will compare.",
+         "**Illustrative only.** The size of displacement and the training figures now come from published sources, but AI receipts and their growth, which drive most revenue figures, rest partly on press figures and guessed growth, and each bill is scored only in part (see \"Not scored\"). Do not cite these figures. They show that the model runs end to end and what it will compare.",
          "", "Totals over 10 years, in billions of dollars, not discounted, not adjusted for inflation.", "",
          "## Inputs", "",
          "- Employment: %d occupations, %.1f million jobs (OEWS, May 2025)." % (m["occupations"], m["employment"] / 1e6),
@@ -58,8 +67,14 @@ def write(path=data.ROOT / "results" / "point_estimates.md"):
         L += ["", "## Scenario: %s" % name, "", "| Bill | Revenue scored | Spending scored | Revenue minus spending | Training places the rest pays for |", "|---|---|---|---|---|"]
         for k, b in all_bills.items():
             s = sc["bills"][k]
-            places = "n/a" if s["training_places"] is None else "%.1f million" % (s["training_places"] / 1e6)
+            places = "n/a" if s["training_places"] is None else ("more than all displaced" if s["training_places"] > sum(sc["displaced"]) else "%.1f million" % (s["training_places"] / 1e6))
             L.append("| %s (%s) | %s | %s | %s | %s |" % (b["sponsor"].split(",")[0], b["number"].split(",")[0], bn(s["revenue_total"]) if s["revenue"] else "none scored", bn(s["spending_total"]) if s["spending"] else "none scored", bn(s["revenue_total"] - s["spending_total"]) if s["revenue"] else "n/a", places))
+    base = a["ai_industry"]["us_ai_service_receipts"]
+    L += ["", "## How much depends on the growth of AI receipts", "",
+          "Ten-year revenue in the middle scenario. Nobody knows this growth rate; 0%% means receipts stay at the late-2026 rate of $%.0f billion a year from US customers." % (base / 1e9), "",
+          "| Growth per year | US AI receipts in year 10 | Schatz | Casar |", "|---|---|---|---|"]
+    for g, v in out["growth"].items():
+        L.append("| %.0f%% | $%s billion | %s | %s |" % (100 * g, format(round(base * (1 + g) ** 9 / 1e9), ","), bn(v["schatz"]), bn(v["casar"])))
     L += ["", "## Detail and limits by bill (middle scenario)"]
     for k, b in all_bills.items():
         s = out["scenarios"]["mid"]["bills"][k]

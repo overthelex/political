@@ -1,4 +1,5 @@
 """Revenue and spending rules of the bills, and the side-by-side score."""
+import csv
 import tomllib
 from pathlib import Path
 
@@ -51,6 +52,16 @@ def usage_tax_share_of_sales(dollars_per_million_units, unit_kilobytes, price_pe
     return dollars_per_million_units / sales
 
 
+def load_companies(path=ROOT / "data" / "sec" / "companies.csv"):
+    with open(path, newline="") as f:
+        return {r["ticker"]: r for r in csv.DictReader(f)}
+
+
+def excess_profits_tax(revenue, income, rate, share_of_receipts):
+    """Kelly sec. 203: rate x income above a share of gross receipts."""
+    return max(0.0, income - share_of_receipts * revenue) * rate
+
+
 def unemployment_path(displaced, a):
     """Unemployment rate (U-3) each year: baseline plus the still-unemployed part of the displaced."""
     stay = (1 - a["reemployment"]["weekly_exit_rate"]) ** 52   # share of a year's displaced still jobless a year later
@@ -98,6 +109,13 @@ def score(bill, displaced, wage, average_wage, a):
             n = min(r["years"], years)
             eq = [ind["ai_datacenter_capex"] * (1 + ind["capex_growth"]) ** y * ind["capex_equipment_share"] * ind["taxable_share"] for y in range(n)]
             revenue[k] = sum(bonus_depreciation_revenue(eq, ind["corporate_tax_rate"], n))
+        elif k == "excess_profits":
+            co = load_companies()
+            tax = lambda n: excess_profits_tax(float(co[n]["revenue"]), float(co[n]["operating_income"]), r["rate"], r["share_of_receipts"])
+            revenue[k] = years * sum(tax(n) for n in r["companies"])
+            notes.append("excess profits tax: " + ", ".join("%s $%.0f billion a year" % (n, tax(n) / 1e9) for n in r["companies"])
+                         + "; if also covered, %s would add $%.0f billion a year" % (", ".join(r["companies_uncertain"]), sum(tax(n) for n in r["companies_uncertain"]) / 1e9)
+                         + "; no change in company behaviour modelled")
         elif k == "equity_fund":
             revenue[k] = r["sponsor_value"] * r["payout_rate"] * years
             notes.append("fund value is the sponsor's estimate and is held flat; no market reaction modelled")

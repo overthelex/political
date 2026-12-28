@@ -111,18 +111,19 @@ enroll_week = 13                 # weeks unemployed before the course starts
 status = "sourced"
 source = "WIA experiment: a typical trainee enrolled near the end of the third month after entering the study. Counted from study entry, not from job loss, so the real wait may be longer (evidence/README.md)"
 
-# AI industry, tax bases. Press figures conflict; treat as order of magnitude.
+# AI industry, tax bases. Derivation of each figure: evidence/README.md, section 5.
 [ai_industry]
-us_ai_service_receipts = 120e9   # per year, all firms
-receipts_growth = 0.40           # per year
-firm_shares = [0.40, 0.35, 0.10, 0.05, 0.04, 0.03, 0.02, 0.01]  # split of receipts across firms
+us_ai_service_receipts = 107e9   # US customers, first year = annual rate of late 2026: Anthropic 57, OpenAI 30, others 20
+receipts_growth = 0.20           # per year; a working assumption, see the growth table in the results
+receipts_growth_cases = [0.0, 0.2, 0.4]
+firm_shares = [0.533, 0.280, 0.093, 0.047, 0.028, 0.019]  # Anthropic, OpenAI, then a guessed split of the other 20
 us_digital_ad_revenue = 294.6e9
 ad_revenue_growth = 0.10
-ad_covered_share = 0.80          # share earned by firms above the Kelly thresholds
-ai_datacenter_capex = 500e9      # US, per year
+ad_covered_share = 0.90          # Google, Meta and Amazon alone are about 0.91 of the US total
+ai_datacenter_capex = 520e9      # US, per year
 capex_growth = 0.15
 capex_equipment_share = 0.60     # share that is 5-year equipment eligible for bonus depreciation
 corporate_tax_rate = 0.21
-taxable_share = 0.70             # share of that capex held by firms with taxable income
+taxable_share = 0.80             # share of that capex held by firms with large taxable income
 status = "unverified"
-source = "press: OpenAI + Anthropic run-rates about $105-140 billion in late 2026 (Axios, Bloomberg, State of AI Report, not comparable); hyperscaler capex about $725 billion for 2026 worldwide (FT via press); US digital ad revenue $294.6 billion in 2025 (IAB/PwC). Shares and growth rates are guesses."
+source = "Company filings (data/sec, Anthropic and SpaceX prospectuses) for Anthropic receipts, capital spending and advertising; press for OpenAI (about $50 billion annual rate, US share guessed at 60%); IAB/PwC total for US digital advertising in 2025. The 20 for other sellers and all growth rates are guesses."

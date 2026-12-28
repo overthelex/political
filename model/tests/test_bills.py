@@ -61,3 +61,16 @@ def test_unemployment_path_rises_with_displacement():
     up = bills.unemployment_path([2e6] * 5, a)
     assert flat == [pytest.approx(a["labor_market"]["baseline_unemployment_rate"])] * 5
     assert all(u > f for u, f in zip(up, flat)) and up[-1] >= up[0]
+
+
+def test_excess_profits_tax():
+    assert bills.excess_profits_tax(100.0, 66.0, 0.5, 0.4) == pytest.approx(13.0)
+    assert bills.excess_profits_tax(100.0, 33.0, 0.5, 0.4) == 0.0
+    co = bills.load_companies()
+    assert all(float(r["revenue"]) > 0 for r in co.values())
+    k = next(r for r in bills.load_bills()["kelly"]["revenue"] if r["kind"] == "excess_profits")
+    assert set(k["companies"] + k["companies_uncertain"]) <= set(co)
+
+
+def test_firm_shares_sum_to_one():
+    assert sum(data.load_assumptions()["ai_industry"]["firm_shares"]) == pytest.approx(1.0)

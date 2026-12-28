@@ -15,6 +15,14 @@ dollars_per_million_units = 1.10
 unit_kilobytes = 10
 note = "Sec. 202: $1.10 per 1,000,000 units of 10 kilobytes of generated content."
 
+[[revenue]]
+kind = "excess_profits"
+rate = 0.5
+share_of_receipts = 0.4
+companies = ["MSFT", "NVDA"]
+companies_uncertain = ["AVGO", "APP", "PLTR"]
+note = "Sec. 203: 50% of taxable income above 40% of gross receipts, for companies over $100 million that develop AI models or sell computing for AI. Scored on operating income of the last 12 months, held flat; taxable income is not public."
+
 [[spending]]
 kind = "ui_topup"
 payer = "fund"
@@ -26,9 +34,6 @@ kind = "fund_training"
 payer = "fund"
 note = "Remaining money: national service jobs at $20 an hour or more, entrepreneurship programmes, workforce training. Scored as training places for comparison."
 
-[[unscored]]
-item = "Excess profits tax: 50% of profits above 40% of gross receipts, AI companies over $100 million (sec. 203)"
-reason = "needs profit margins by firm; depends on whether chip makers and cloud providers are covered"
 [[unscored]]
 item = "At least $225 million a year for unemployment-system modernisation (sec. 505)"
 reason = "administrative, small"

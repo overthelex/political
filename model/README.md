@@ -14,13 +14,13 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 - `aiwork/bills.py`: the tax and spending rules (tiered receipts tax, token tax that rises with unemployment, advertising tax, loss of bonus depreciation, equity fund payout, unemployment-insurance reform and top-up, transition wages, capped income payments) and the side-by-side score.
 - `aiwork/report.py`: writes [results/point_estimates.md](results/point_estimates.md).
 - `aiwork/observed.py`: observed unemployment-insurance figures from the downloaded data.
-- `tests/`: 24 unit tests.
+- `tests/`: 26 unit tests.
 
 ## Results so far
 
 [results/point_estimates.md](results/point_estimates.md) is illustrative only: one set of placeholder assumptions, partial scoring. Three things already follow from the bill texts and do not depend on the placeholders:
 
-- Kelly's usage tax ($1.10 per million units of 10 kilobytes) is about 0.004% of the sales value of generated text at $10 per million tokens, so nearly all of that bill's scored revenue comes from the 5% advertising tax.
+- Kelly's usage tax ($1.10 per million units of 10 kilobytes) is about 0.004% of the sales value of generated text at $10 per million tokens, so that bill's money comes from the advertising tax and the excess-profits tax. The latter falls on two companies, mostly Nvidia, and would move with one company's profits.
 - Under Wyden's bill a short course costs the federal budget little or no Transition Wages: 26 weeks of regular benefits come first. Trainees typically start around week 13, so a course of up to 13 weeks fits inside; longer ones, or later starts, need the extra federal weeks.
 - Warner's financing is a timing shift (slower write-off), so it raises money in the first years and gives it back later; the bill collects it for 5 years only.
 
@@ -29,6 +29,7 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 - `data/exposure/`: Eloundou et al. (2023) exposure scores (MIT licence).
 - `data/oews/`: employment and wages by occupation, May 2025: 830 occupations, 155.5 million jobs.
 - `data/bls/`: ten monthly labour-market series from the BLS public data API; refresh with `tools/fetch_bls.py`.
+- `data/sec/`: revenue, operating income and capital spending of 15 companies, from SEC filings; refresh with `tools/fetch_sec.py`.
 - `data/dol/`: unemployment-insurance payments by state, Labor Department report ETA 5159.
 - Exposure coverage: 771 occupations match directly; 12 are OEWS groups of detailed codes and take the mean of their parts; 46 "All Other" occupations (2.0 million jobs) are imputed from their broad group; 1 has no score.
 - [data/DATA_PLAN.md](data/DATA_PLAN.md): what is still missing and how to get it.
@@ -43,6 +44,8 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 - Training: $4,760 per trainee, 20% take-up, 77% completion, start in week 13; training does not speed up finding work.
 
 Sources and their limits: [evidence/README.md](evidence/README.md).
+
+Partly sourced: AI receipts (Anthropic from its prospectus, OpenAI from the press), data-center investment and advertising (company filings).
 
 Still guesses: growth of AI receipts, the year-by-year path of displacement, recipiency after reform.
 

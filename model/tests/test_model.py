@@ -116,3 +116,16 @@ def test_benefit_cap_and_costs():
     assert cost.training_cost(100, 0.25, 8000.0) == pytest.approx(200000.0)
     assert cost.training_stipend_cost(100, 0.25, 52000, 0.4, None, 12) == pytest.approx(25 * 400.0 * 12)
     assert math.isfinite(c)
+
+
+def test_real_oews_file_matches_published_total():
+    try:
+        p = data.find_oews()
+    except FileNotFoundError:
+        pytest.skip("OEWS file not downloaded")
+    head, *rows = data.read_xlsx(p)
+    total = [float(r[head.index("TOT_EMP")]) for r in rows if r[head.index("O_GROUP")] == "total"][0]
+    occ = data.load_oews(p)
+    assert sum(o.employment for o in occ) == pytest.approx(total, rel=0.001)  # detailed rows add up to the total
+    matched, missing = data.join(occ, data.load_exposure())
+    assert sum(o.employment for o, _ in matched) / total > 0.9                # exposure covers most employment

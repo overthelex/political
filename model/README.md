@@ -14,7 +14,8 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 - `aiwork/bills.py`: the tax and spending rules (tiered receipts tax, token tax that rises with unemployment, advertising tax, loss of bonus depreciation, equity fund payout, unemployment-insurance reform and top-up, transition wages, capped income payments) and the side-by-side score.
 - `aiwork/report.py`: writes [results/point_estimates.md](results/point_estimates.md).
 - `aiwork/observed.py`: observed unemployment-insurance figures from the downloaded data.
-- `tests/`: 26 unit tests.
+- `ranges.toml`, `aiwork/montecarlo.py`, `aiwork/ranges_report.py`: ranges from 197,600 draws of 20 unknown assumptions, written to [results/ranges.md](results/ranges.md). The draws run on a server.
+- `tests/`: 29 unit tests.
 
 ## Results so far
 
@@ -54,7 +55,7 @@ Still guesses: growth of AI receipts, the year-by-year path of displacement, rec
 - Missing data: see [data/DATA_PLAN.md](data/DATA_PLAN.md).
 - The unscored parts of each bill, listed in the results file.
 - A line-by-line read of the Warner, Casar and Sanders texts.
-- Ranges from many draws of the assumptions; these run on servers, not on a laptop.
+- Links between assumptions in the range calculation (fast AI growth and high displacement are drawn independently).
 
 ## Tests
 

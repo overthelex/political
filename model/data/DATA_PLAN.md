@@ -2,7 +2,7 @@
 
 Status on 2026-12-28. "Done" means the data is in this folder and the model reads it.
 
-No cloud machine is needed for collection. Every file is small (the largest is 9 MB). The sites that refuse scripted requests (bls.gov files, oui.doleta.gov, dol.gov) refuse them from any address, so a server does not help; they are fetched with a browser. Servers are needed later, for the runs that draw the assumptions many times.
+No cloud machine is needed for collection. Every file is small (the largest is 9 MB). The sites that refuse scripted requests (bls.gov files, oui.doleta.gov, dol.gov) refuse them from any address, so a server does not help; they are fetched with a browser. The range calculation, which draws the assumptions many times, runs on a server.
 
 ## Done
 

@@ -1,0 +1,124 @@
+# Ranges for the assumptions that are not known. Each draw picks every parameter independently.
+# kind "triangular": [low, most likely, high]. kind "uniform": [low, high].
+# basis: "evidence" = both ends from a source in evidence/README.md; "judgement" = our guess.
+# Independence is a simplification: fast AI growth and high displacement would probably come together.
+
+[[parameter]]
+key = "displaced_share"
+kind = "triangular"
+values = [0.03, 0.09, 0.14]
+basis = "evidence"
+
+[[parameter]]
+key = "midpoint_year"
+kind = "uniform"
+values = [3.0, 7.0]
+basis = "judgement"
+
+[[parameter]]
+key = "steepness"
+kind = "uniform"
+values = [0.6, 1.4]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.us_ai_service_receipts"
+kind = "triangular"
+values = [70e9, 107e9, 150e9]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.receipts_growth"
+kind = "uniform"
+values = [0.0, 0.40]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.ad_revenue_growth"
+kind = "uniform"
+values = [0.03, 0.15]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.ad_covered_share"
+kind = "uniform"
+values = [0.85, 0.97]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.ai_datacenter_capex"
+kind = "triangular"
+values = [400e9, 520e9, 650e9]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.capex_growth"
+kind = "uniform"
+values = [-0.10, 0.30]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.capex_equipment_share"
+kind = "uniform"
+values = [0.50, 0.70]
+basis = "judgement"
+
+[[parameter]]
+key = "ai_industry.taxable_share"
+kind = "uniform"
+values = [0.60, 0.90]
+basis = "judgement"
+
+[[parameter]]
+key = "excess_profits_factor"        # taxable excess profit as a share of the figure from operating income
+kind = "triangular"
+values = [0.0, 0.6, 1.2]
+basis = "judgement"
+
+[[parameter]]
+key = "sovereign_fund_value"
+kind = "uniform"
+values = [2e12, 7e12]
+basis = "judgement"                  # upper end is the sponsor's own estimate
+
+[[parameter]]
+key = "reemployment.weekly_exit_rate"
+kind = "uniform"
+values = [0.030, 0.061]
+basis = "judgement"                  # evidence gives 0.039 to 0.061; laid-off specialists may take longer
+
+[[parameter]]
+key = "unemployment_insurance.recipiency_rate"
+kind = "uniform"
+values = [0.21, 0.35]
+basis = "judgement"
+
+[[parameter]]
+key = "ui_reform.recipiency_rate"
+kind = "uniform"
+values = [0.35, 0.70]
+basis = "judgement"
+
+[[parameter]]
+key = "training.take_up"
+kind = "uniform"
+values = [0.10, 0.50]
+basis = "judgement"                  # evidence gives 0.20 to 0.50 among people already at a job centre
+
+[[parameter]]
+key = "training.cost_per_trainee"
+kind = "triangular"
+values = [2650.0, 4760.0, 15972.0]
+basis = "evidence"
+
+[[parameter]]
+key = "training.weeks"
+kind = "uniform_int"
+values = [8, 14]
+basis = "evidence"                   # Workforce Pell limits
+
+[[parameter]]
+key = "training_timing.enroll_week"
+kind = "uniform_int"
+values = [8, 20]
+basis = "judgement"

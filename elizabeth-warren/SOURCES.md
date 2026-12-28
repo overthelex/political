@@ -1,0 +1,25 @@
+# Elizabeth Warren — sources on AI and jobs
+
+- Name: Elizabeth Warren
+- Party: Democrat
+- Office: U.S. Senator for Massachusetts; Ranking Member, Senate Committee on Banking, Housing, and Urban Affairs
+- Compiled: 2026-12-28
+
+Primary documents by or from the member on AI-driven job displacement, retraining, unemployment insurance / income support and taxes on AI. "official/<file>" = full text stored in this repository (US federal government work, public domain). "private archive" = full text kept only in the private archive (copyrighted or unclear status). Most senate.gov pages were retrieved from Internet Archive (Wayback Machine) copies because the live sites refuse automated requests; the exact URL fetched is recorded in each file header.
+
+| Date | Title | Type | Source link | Stored |
+|---|---|---|---|---|
+| 2026-04-22 | Warren Remarks at Vanderbilt Policy Accelerator Event Highlighting Economic and Financial Risks of Potential AI Crash | speech | [link](https://www.banking.senate.gov/newsroom/minority/warren-remarks-at-vanderbilt-policy-accelerator-event-highlighting-economic-and-financial-risks-of-potential-ai-crash) | official/2026-04-22-remarks-vanderbilt-policy-accelerator-ai-crash-risks.md |
+| 2026-05-27 | Why We Need to Tax AI | op-ed | [link](https://time.com/article/2026/05/27/why-we-need-to-tax-ai/) | private archive |
+| 2026-05-27 | Warren for TIME: Tax AI and Invest in People | press release | [link](https://www.warren.senate.gov/newsroom/press-releases/warren-for-time-tax-ai-and-invest-in-people) | private archive |
+| 2026-09-27 | Letter to Meta CEO Mark Zuckerberg re: AI tax breaks | letter | [link](https://www.warren.senate.gov/wp-content/uploads/2026/09/2026.09.27-Letter-to-Meta-re-AI-Tax-Breaks.pdf) | official/2026-09-27-letter-to-meta-ai-tax-breaks.md |
+| 2026-09-27 | Letters to Alphabet, Amazon and Microsoft re: AI tax breaks (companion letters to the Meta letter) | letter | [link](https://www.warren.senate.gov/wp-content/uploads/2026/09/2026.09.27-Letter-to-Alphabet-re-AI-Tax-Breaks.pdf) | not fetched: not attempted before archive retrieval was stopped; the Meta letter is stored |
+| 2026-09-28 | Warren, Lawmakers Open Investigation Into Republicans’ Massive Trump Tax Subsidies for Big Tech’s AI Spending | press release | [link](https://www.warren.senate.gov/newsroom/press-releases/warren-lawmakers-open-investigation-into-republicans-massive-trump-tax-subsidies-for-big-techs-ai-spending/) | official/2026-09-28-press-release-investigation-tax-subsidies-big-tech-ai-spending.md |
+| 2026-10-09 | AI Data Center Companies Reveal to Warren, Blumenthal, Van Hollen They Are Not Paying Their Full Costs, Will Continue Using NDAs and Seeking Tax Breaks | press release | [link](https://www.warren.senate.gov/newsroom/press-releases/ai-data-center-companies-reveal-to-warren-blumenthal-van-hollen-they-are-not-paying-their-full-costs-will-continue-using-ndas-and-seeking-tax-breaks/) | official/2026-10-09-press-release-ai-data-center-companies-not-paying-full-costs.md |
+| 2026-10-23 | Stability and Opportunity for Workers Act (Warren is an original co-sponsor with Wyden, Schumer and Bennet) | bill text | [link](https://www.finance.senate.gov/wp-content/uploads/2026/10/102326_stability_and_opportunity_for_workers_act_text_goe26485.pdf) | see ../ron-wyden/official/2026-10-23-stability-and-opportunity-for-workers-act-bill-text.md |
+| 2026-12-09 | Warren Outlines Path Forward on AI in Speech at Council on Foreign Relations | speech | [link](https://www.warren.senate.gov/newsroom/press-releases/warren-outlines-path-forward-on-ai-in-speech-at-council-on-foreign-relations/) | official/2026-12-09-press-release-speech-council-on-foreign-relations-path-forward-on-ai.md |
+| 2026-12-15 | Warren, Blunt Rochester, Schneider Introduce Bill to Tax AI Data Centers | press release | [link](https://www.warren.senate.gov/newsroom/press-releases/warren-blunt-rochester-schneider-introduce-bill-to-tax-ai-data-centers/) | official/2026-12-15-press-release-tax-ai-data-centers-act.md |
+| 2026-12-15 | The Tax AI Data Centers Act: One-Pager | one-pager | [link](https://www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-ONE-PAGER.pdf) | official/2026-12-15-tax-ai-data-centers-act-one-pager.md |
+| 2026-12-15 | Tax AI Data Centers Act (bill text as released by the office, GAI26651) | bill text | [link](https://www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-TEXT.pdf) | official/2026-12-15-tax-ai-data-centers-act-draft-text.md |
+| 2026-12-15 | S. 5962, Tax AI Data Centers Act (as introduced) | bill text | [link](https://www.govinfo.gov/content/pkg/BILLS-119s5962is/html/BILLS-119s5962is.htm) | official/2026-12-15-s5962-tax-ai-data-centers-act-bill-text.md |
+| 2026-12-15 | Yale Budget Lab analysis of the Tax AI Data Centers Act (posted by the office) | report (third party) | [link](https://www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-SCORE.pdf) | not fetched: third-party analysis, not attempted |

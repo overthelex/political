@@ -78,7 +78,7 @@ take_up = 0.20                    # share of displaced workers who enrol
 take_up_range = [0.20, 0.50]
 completion_rate = 0.77
 completion_range = [0.70, 0.79]
-earnings_gain_range = [0.0, 0.34] # WIA experiment: none; sector programmes: 12% to 34%
+earnings_gain_range = [0.0, 0.39] # WIA experiment: none; sector programmes: 14% to 39%
 status = "sourced"
 source = "Cost: WIOA Dislocated Worker, PY 2024, training funds per participant trained, all course lengths (data/wioa). Take-up: 37,119 of 187,108 Dislocated Worker participants were trained, PY 2024; upper end is the WIA experiment, where about half enrolled. Both groups had already come to a job centre, so the share among all displaced workers may be lower. Completion: TAA FY 2023 76.9%, WIA experiment 79%, Workforce Pell minimum 70% (evidence/README.md)"
 

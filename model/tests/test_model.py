@@ -129,3 +129,25 @@ def test_real_oews_file_matches_published_total():
     assert sum(o.employment for o in occ) == pytest.approx(total, rel=0.001)  # detailed rows add up to the total
     matched, missing = data.join(occ, data.load_exposure())
     assert sum(o.employment for o, _ in matched) / total > 0.9                # exposure covers most employment
+
+
+def test_fill_missing_groups_and_residuals():
+    O = data.Occupation
+    occ = [O("31-1120", "Home Health and Personal Care Aides", 100.0, 1.0), O("31-1131", "Nursing Assistants", 50.0, 1.0),
+           O("31-1199", "Aides, All Other", 10.0, 1.0), O("99-9999", "Unknown", 5.0, 1.0)]
+    ex = {"31-1121": 0.2, "31-1122": 0.4, "31-1131": 0.1}
+    matched, missing = data.join(occ, ex)
+    filled, still = data.fill_missing(missing, ex, occ)
+    got = {o.soc: (round(e, 6), m) for o, e, m in filled}
+    assert got["31-1120"] == (0.3, "group")                 # 31-1131 is published on its own, so it is not a part
+    assert got["31-1199"] == (round((0.2 + 0.4 + 0.1) / 3, 6), "residual")
+    assert [o.soc for o in still] == ["99-9999"]
+
+
+def test_observed_ui_figures_match_assumptions():
+    from aiwork import observed
+    o = observed.ui_observed()
+    a = data.load_assumptions()["ui_observed"]
+    assert o["months"] == 12
+    for k in ("average_weekly_benefit", "average_weeks_paid", "exhaustion_rate", "recipiency_paid", "recipiency_claimed"):
+        assert o[k] == pytest.approx(a[k], rel=0.01), k

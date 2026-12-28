@@ -9,7 +9,10 @@ from . import bills, data, scenarios
 def run():
     a = data.load_assumptions()
     occ = data.load_oews(data.find_oews())
-    matched, missing = data.join(occ, data.load_exposure(measure=a["exposure"]["measure"]))
+    exposure = data.load_exposure(measure=a["exposure"]["measure"])
+    direct, unmatched = data.join(occ, exposure)
+    filled, missing = data.fill_missing(unmatched, exposure, occ)
+    matched = direct + [(o, e) for o, e, _ in filled]
     total_emp = sum(o.employment for o in occ)
     average_wage = sum(o.employment * o.annual_mean_wage for o in occ if o.annual_mean_wage) / sum(
         o.employment for o in occ if o.annual_mean_wage)
@@ -18,7 +21,9 @@ def run():
     th = a["targeting"]["exposure_threshold"]
     targets = [(o, e) for o, e in matched if e >= th]
     all_bills = bills.load_bills()
-    out = {"meta": {"occupations": len(occ), "employment": total_emp, "matched": len(matched), "missing": len(missing),
+    out = {"meta": {"occupations": len(occ), "employment": total_emp, "matched": len(direct), "missing": len(missing),
+                    "grouped": sum(m == "group" for *_, m in filled), "imputed": sum(m == "residual" for *_, m in filled),
+                    "imputed_employment": sum(o.employment for o, _, m in filled if m == "residual"),
                     "average_wage": average_wage, "displaced_wage": wage, "targets": len(targets),
                     "target_employment": sum(o.employment for o, _ in targets), "threshold": th}, "scenarios": {}}
     for name in ("low", "mid", "high"):
@@ -42,7 +47,7 @@ def write(path=data.ROOT / "results" / "point_estimates.md"):
          "", "Totals over 10 years, in billions of dollars, not discounted, not adjusted for inflation.", "",
          "## Inputs", "",
          "- Employment: %d occupations, %.1f million jobs (OEWS, May 2025)." % (m["occupations"], m["employment"] / 1e6),
-         "- Exposure scores for %d occupations; %d have none and count as zero." % (m["matched"], m["missing"]),
+         "- Exposure scores: %d occupations matched directly; %d are groups of detailed codes and take the mean of their parts; %d \"All Other\" occupations (%.1f million jobs) have no score and take the mean of their broad group, which is an imputation; %d have none and count as zero." % (m["matched"], m["grouped"], m["imputed"], m["imputed_employment"] / 1e6, m["missing"]),
          "- Mean annual wage: $%s for all jobs, $%s for displaced jobs (weighted by exposure)." % (format(round(m["average_wage"]), ","), format(round(m["displaced_wage"]), ",")),
          "- Retraining targets (exposure of %.2f or more): %d occupations, %.1f million jobs." % (m["threshold"], m["targets"], m["target_employment"] / 1e6),
          "", "## Scenarios", "", "| Scenario | Intensity | Displaced over 10 years | Peak year | Peak unemployment rate |", "|---|---|---|---|---|"]

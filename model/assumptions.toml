@@ -36,19 +36,32 @@ source = "none: illustrative upper case"
 
 # Job search after displacement.
 [reemployment]
-weekly_exit_rate = 0.035          # chance per week that an unemployed person finds work
-weekly_exit_rate_trained = 0.060  # same, after completing training
+weekly_exit_rate = 0.039          # chance per week that an unemployed person finds work
+weekly_exit_rate_range = [0.039, 0.061]   # from mean duration (25.5 weeks) and from median duration (11.3 weeks)
+weekly_exit_rate_trained = 0.060  # same, after completing training: a guess
 status = "placeholder"
-source = "none: to be calibrated on BLS unemployment duration data"
+source = "untrained rate: 1 / mean duration of unemployment, BLS LNS13008275, 12 months to November 2026 (data/bls/series.csv); the median (LNS13008276) implies a faster rate, so the chance of finding work falls with time and one constant rate is a simplification. Trained rate: none."
 
 # Regular unemployment insurance, national averages.
 [unemployment_insurance]
 replacement_rate = 0.40
 max_weekly_benefit = 500.0
 max_weeks = 26
-recipiency_rate = 0.30            # share of the unemployed who receive benefits
+recipiency_rate = 0.21            # benefit weeks paid per week, divided by the number of unemployed
 status = "placeholder"
-source = "none: to be replaced with Department of Labor UI data summary figures"
+source = "recipiency from [ui_observed]. Replacement rate and cap are stand-ins for 53 different state formulas; with them the model pays displaced workers about $500 a week, against an observed national average of $499."
+
+# Observed, 12 months to November 2026. Recomputed by `python3 -m aiwork.observed`.
+[ui_observed]
+average_weekly_benefit = 499.0
+benefit_share_of_average_earnings = 0.387   # benefit / average weekly earnings of all private employees
+average_weeks_paid = 15.9
+exhaustion_rate = 0.406           # final payments / first payments
+recipiency_claimed = 0.249        # weeks claimed per week / unemployed
+recipiency_paid = 0.215           # weeks paid per week / unemployed
+first_payments = 5.07e6
+status = "sourced"
+source = "Labor Department report ETA 5159 (data/dol/ar5159_2015_on.csv) and BLS series LNS13000000, CES0500000011 (data/bls/series.csv). Check on the job-finding rate: 0.039 a week gives 16.5 paid weeks and 36% using up 26 weeks, against 15.9 and 41% observed."
 
 # Training programme, to be replaced by the training-plan numbers (AIWORK-10, AIWORK-11).
 [training]
@@ -67,11 +80,11 @@ source = "none: working boundary proposed 2026-12-28; a parameter, not a norm"
 
 # Labour market around the displaced group.
 [labor_market]
-labor_force = 170e6
-baseline_unemployment_rate = 0.043
-u4_minus_u3 = 0.003              # U-4 adds discouraged workers
-status = "unverified"
-source = "from memory of BLS figures; to be read from BLS data"
+labor_force = 170.2e6            # civilian labor force, mean of the 12 months to November 2026
+baseline_unemployment_rate = 0.0423   # U-3, same period
+u4_minus_u3 = 0.0025             # U-4 adds discouraged workers; same period
+status = "sourced"
+source = "BLS public data API, series LNS11000000, LNS14000000, LNS13327707; data/bls/series.csv, fetched 2026-12-28"
 
 # Rules common to the unemployment-insurance reforms (Wyden title I, Kelly title V).
 [ui_reform]

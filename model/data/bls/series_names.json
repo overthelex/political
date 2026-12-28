@@ -1,0 +1,12 @@
+{
+ "LNS14000000": "Unemployment rate, %, seasonally adjusted (U-3)",
+ "LNS13327707": "U-4 rate, %: unemployed plus discouraged workers",
+ "LNS11000000": "Civilian labor force, thousands",
+ "LNS13000000": "Unemployed, thousands",
+ "LNS13008275": "Mean duration of unemployment, weeks",
+ "LNS13008276": "Median duration of unemployment, weeks",
+ "LNS13008396": "Unemployed less than 5 weeks, thousands",
+ "LNS13008636": "Unemployed 27 weeks and over, thousands",
+ "CES0500000011": "Average weekly earnings, all private employees, dollars",
+ "JTS000000000000000LDL": "Layoffs and discharges, thousands (JOLTS)"
+}

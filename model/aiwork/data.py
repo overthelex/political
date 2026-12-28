@@ -120,3 +120,30 @@ def join(occupations, exposure):
         else:
             missing.append(o)
     return matched, missing
+
+
+def fill_missing(missing, exposure, occupations):
+    """Exposure for occupations the direct join misses. Returns ([(occupation, exposure, method)], still_missing).
+
+    OEWS publishes some occupations as groups of detailed codes (31-1120 = 31-1121 + 31-1122), and the
+    exposure file has no rows for the residual "All Other" occupations.
+    - "group": mean of the exposure codes that share the first five digits and are not published on their own.
+    - "residual": for "All Other" titles, mean of the exposure codes in the same broad group (first four digits).
+      This is an imputation, not a measurement.
+    The grouping rule is inferred from the codes; it has not been checked against the BLS list of OEWS groups.
+    """
+    published = {o.soc for o in occupations}
+    filled, still = [], []
+    for o in missing:
+        residual = o.title.rstrip().endswith("All Other")
+        if not residual:
+            parts = [e for c, e in exposure.items() if c[:6] == o.soc[:6] and c not in published]
+            if parts:
+                filled.append((o, sum(parts) / len(parts), "group"))
+                continue
+        near = [e for c, e in exposure.items() if c[:5] == o.soc[:5]]
+        if residual and near:
+            filled.append((o, sum(near) / len(near), "residual"))
+        else:
+            still.append(o)
+    return filled, still

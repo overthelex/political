@@ -30,8 +30,8 @@ Details come from secondary sources and sometimes conflict; check bill texts on 
 
 | Who | Party, office | Proposal |
 |---|---|---|
-| Bernie Sanders | I, Senate | American AI Sovereign Wealth Fund Act (June 2026): one-time 50% stock levy on large AI companies into a public fund, about $1,000 a year per person; also calls for a pause in AI development. |
-| Greg Casar, Valerie Foushee, Sara Jacobs | D, House | AI Tax and Work Protection Act, H.R. 10044 (Aug 2026): token tax from 2%, rising as unemployment passes 5%; funds a Work Protection Administration. |
+| Bernie Sanders | I, Senate | American A.I. Sovereign Wealth Fund Act, S. 4825 (2026-06-18): AI companies with over $200 million in AI receipts pay a tax in newly issued equity so that the Treasury holds 50% of their equity; later share issues are taxed too. Up to 5% of the fund's value may be appropriated each year for direct payments, health care, education and housing, as Congress decides. The bill sets no per-person dividend; the "$1,000 a year" figure comes from his office and the press, not from the text. Separately: Ban Artificial Superintelligence Act, S. 5493 (pause on advanced AI), and a 32-hour workweek bill, S. 5384. Checked against the bill text. |
+| Greg Casar, Valerie Foushee, Sara Jacobs | D, House | AI Tax and Work Protection Act, H.R. 10044 (2026-08-06): tax on foundation-model sellers, the greater of 2% of token value or 3% of AI-service revenue; rates rise when unemployment (U-4) passes 5% and faster above 7%. All receipts fund a Work Protection Administration that pays for jobs in child care, education, health and elder care. Checked against the bill text. |
 | Ruben Gallego | D, Senate | Economic plan (Oct 2026): New Deal-style public service jobs for displaced workers, funded by taxing AI; taxes on data centers; longer layoff notice. |
 | Elizabeth Warren | D, Senate | Tax Big Tech and billionaires to fund unemployment insurance for displaced workers. |
 | Andrew Yang | Forward Party | Tax AI, lift taxes on labor, universal basic income. See [andrew-yang/THESES.md](../andrew-yang/THESES.md). |

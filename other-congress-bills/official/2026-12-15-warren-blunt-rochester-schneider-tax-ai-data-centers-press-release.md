@@ -1,0 +1,41 @@
+# Senators Warren, Blunt Rochester and Schneider Introduce Bill to Tax AI Data Centers
+
+- Author: Office of Rep. Brad Schneider
+- Date: 2026-12-15
+- Type: press release
+- Source: https://schneider.house.gov/media/press-releases/senators-warren-blunt-rochester-and-schneider-introduce-bill-tax-ai-data
+- Rights: US federal government work (public domain)
+
+---
+
+[One-Pager (PDF)](https://urldefense.com/v3/__https:/ct.symplicity.com/t/wrn/863d14742c97f9d3fdf217437a5fae50/crc_replacement/realurl=https:/*www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-ONE-PAGER.pdf__;Lw!!BSgrhSFG!A1L_fMCLvUSdGUHMv_4XRujO7s9HuhEmdjFPTcePozUdR9GBERF3ohfwitTTyUI9RL2VVCN1xCAYwlKE9tlIEtPqSMdJ0dHvTQ$) | [Text of Bill (PDF)](https://urldefense.com/v3/__https:/ct.symplicity.com/t/wrn/863d14742c97f9d3fdf217437a5fae50/crc_replacement/realurl=https:/*www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-TEXT.pdf__;Lw!!BSgrhSFG!A1L_fMCLvUSdGUHMv_4XRujO7s9HuhEmdjFPTcePozUdR9GBERF3ohfwitTTyUI9RL2VVCN1xCAYwlKE9tlIEtPqSMf5_m9kKw$) | [Yale Budget Lab Analysis (PDF)](https://urldefense.com/v3/__https:/ct.symplicity.com/t/wrn/863d14742c97f9d3fdf217437a5fae50/crc_replacement/realurl=https:/*www.warren.senate.gov/wp-content/uploads/2026/12/Tax-AI-Data-Centers-Act-SCORE.pdf__;Lw!!BSgrhSFG!A1L_fMCLvUSdGUHMv_4XRujO7s9HuhEmdjFPTcePozUdR9GBERF3ohfwitTTyUI9RL2VVCN1xCAYwlKE9tlIEtPqSMc4FimVSw$)
+
+WASHINGTON, DC – Today, Congressman Brad Schneider (IL-10), a member of the House Ways and Means Committee, joined Senators Elizabeth Warren (MA), a member of the Senate Finance Committee, and Lisa Blunt Rochester (DE) to introduce the Tax AI Data Centers Act, legislation that would impose an excise tax on the energy usage of large AI data centers and raise hundreds of billions of dollars to invest in workers and families.
+
+Large-scale data center development is not only driving up household utility bills by using vast amounts of electricity, but is also dominated by trillion-dollar Big Tech companies seeking to win big from the AI boom. By taxing the energy used by these facilities, the Tax AI Data Centers Act would generate revenue that could be invested in workers and families and address key negative externalities of AI such as layoffs, rising electricity bills due to data centers, and growing economic inequality. The tax structure is designed to scale proportionally with a data center’s footprint: the more electricity a facility consumes, the more the data center pays. According to the Yale Budget Lab, this bill is projected to raise more than $440 billion over ten years.
+
+“We cannot allow AI to rig our economy even further, minting new tech billionaires while working families get left in the dirt. Our Tax AI Data Centers Act will make sure that the winnings from AI benefit everyone, not just the wealthy few, by generating nearly half a trillion dollars that we can invest directly into American families,” said Senator Warren.
+
+“AI offers significant opportunity, but we’ve learned that the unregulated development of this technology can cause serious harm. Rapid data center development and the resulting impacts on household electricity costs are passing the burden to local communities. I’m proud to lead the Tax AI Data Centers Act alongside Senator Warren and Congressman Schneider to ensure the AI industry pays its fair share. We cannot let the promise of AI advancement come at the expense of everyday families,” said Senator Lisa Blunt Rochester.
+
+“The United States is at a pivotal moment for the development of the artificial intelligence industry. It’s important the US remains a global leader in this era of innovation; however, progress cannot come without guardrails and expectations the AI industry carries their weight. From higher utility bills to a strain on local resources, my constituents are concerned about the emergence of AI and the adverse effects of massive AI data centers on their communities. I’m proud to work with Senators Elizabeth Warren and Lisa Blunt Rochester on this commonsense proposal to ensure the largest AI data centers with the greatest community impact pay their fair share,” said Representative Brad Schneider.
+
+Specifically, the Tax AI Data Centers Act would:
+
+- Levy a tax on each kilowatt-hour of electricity used by large AI data centers. Tax large AI data centers with at least 20 MW peak energy usage (equivalent to approximately 20,000 homes) at $0.10 per kilowatt-hour. Tax mega AI data centers with more than 500 MW peak energy usage (equivalent to approximately 500,000 homes) at $0.20 per kilowatt-hour.
+
+- Exclude data centers exclusively owned or operated by higher education institutions; federally funded research centers; federal, state, or local governments; and tribes.
+
+- Automatically adjust for inflation each year to ensure that the value of the tax does not erode over time.
+
+- Require utility companies to report total and peak electricity consumption by large data centers to the Treasury Department to help ensure compliance with the tax.
+
+The Tax AI Data Centers Act is endorsed by the following organizations: American Federation of Teachers, Americans for Tax Fairness, Public Citizen, Americans for Financial Reform, Tech Oversight Project, and Consumer Federation of America.
+
+“The promise of artificial intelligence shouldn’t belong only to a handful of trillion-dollar companies and the billionaires who control them. Americans have spoken loudly and clearly: they don’t want to subsidize AI companies with their tax dollars, and they want to ensure the public remains the prime beneficiary of AI. That starts with a fair tax code that raises significant revenue, and the Tax AI Data Centers Act is a straightforward step in that direction. This landmark bill applies a simple excise tax to the vast amounts of power consumed by the largest AI data centers, while exempting the smallest facilities so we don’t burden anyone just starting out,” said Jodie Rubenstein, executive director of Americans for Tax Fairness. “As AI companies’ energy use grows, so will revenue. With $440 billion projected over a decade, we can make bold investments in the workers and communities powering this technology. AI is built on shared creativity, public research, and our electric grid—a fairer tax code will make sure Americans share in the returns.”
+
+“Big Tech’s rapid buildout of AI data centers has driven sky-high energy demands, sending utility bills into the stratosphere and compounding the cost-of-living crisis,” said Meghan Pazik, senior policy advocate with Public Citizen’s Climate Program. “Senator Warren and Representative Schnieder’s T ax AI Data Centers Act will ensure Big Tech begins to pay more of its fair share through a tax on the enormous energy demands required by hyperscale facilities. The bill would raise $440 billion over ten years that would go right back to American workers and households struggling the most. This legislation is a practical and needed step to make sure data centers don’t just benefit Big Tech at the expense of the American people.”
+
+“The infrastructure and power requirements of Data Centers are enormous. These costs are very real and families should not have to bear them. Everyday consumers must be protected from these ballooning costs.” said Karim D. Marshall, Director of Climate and Energy Policy at Consumer Federation of America. “The Consumer Federation of America eagerly supports Senator Warren and her Tax AI Data Centers Act. She has once again proven herself to understand the pressures working families face at the kitchen table when managing their budgets. This bill will prioritize families. This bill will lower costs to the consumer. This bill works.”
+
+“Voters from every corner of the country sent a message to Washington that they’re mad as hell about rising energy bills because of Big Tech’s data centers. Democrats rallied around data center accountability and promised to put money back in hardworking families’ pockets. The Tax AI Data Centers Act delivers on that promise, making Big Tech pay for the strain their data centers are putting on our pocketbooks and electrical grid,” said Sacha Haworth, Founder and CEO at The Tech Oversight Project.

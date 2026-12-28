@@ -6,7 +6,7 @@
 
 ## Summary
 
-*Hope for Britain* promises an AI jobs compact, with help that starts "before your pay stops", and a time-limited, higher-rate Employment Insurance. The rate, length and cost are still open. My first estimate suggests three things. AI alone does not make the insurance unaffordable. Training places could run short sooner than money. And the start date of training matters as much as the length of the benefit: a 16-week course that begins three months after a job ends outlasts six months of insurance.
+*Hope for Britain* promises an AI jobs compact, with help that starts "before your pay stops", and a time-limited, higher-rate Employment Insurance. The rate, length and cost are still open. My first estimate suggests three things. AI alone does not make the insurance unaffordable. Training places could run short. And the start date of training matters, not only the length of the benefit: a 16-week course that begins three months after a job ends outlasts six months of insurance.
 
 ## What it could cost
 
@@ -22,7 +22,7 @@ The two AI scenarios are the Tony Blair Institute's. [1] The number of people st
 
 ## Training places
 
-In the worst case, between 58,000 and 93,000 displaced people a year would train, if they behave like people made redundant in Scotland, where 21% to 34% trained afterwards. [7] All Skills Bootcamps in England had 60,410 starts in 2023-24. [3] Course fees would be about £0.1bn to £0.3bn a year, less than the insurance itself.
+In the worst case, between 58,000 and 93,000 displaced people a year would train, if they behave like people made redundant in Scotland, where 21% to 34% trained afterwards. [7] All Skills Bootcamps in England had 60,410 starts in 2023-24. [3] Their course fees would be about £0.1bn to £0.3bn a year. If everyone made redundant trained at the same rate, fees would be about £0.3bn to £0.9bn, against £1.8bn for the insurance.
 
 ## Why the start date matters
 
@@ -34,12 +34,12 @@ Weeks of a 16-week course left without insurance income:
 | When the job ends | 3 | 0 |
 | 13 weeks after the job ends | 16 | 3 |
 
-Late starts are common: in a large US study, trainees typically enrolled near the end of the third month. Notice periods give some room, but not to everyone. The statutory minimum is one week for people with under two years in the job, and rises to 12 weeks only after 12 years. [4]
+In a large US study, trainees typically enrolled near the end of the third month. I found no UK figure. Notice periods give some room, but not to everyone. The statutory minimum is one week for people with under two years in the job, and rises to 12 weeks only after 12 years. [4]
 
 ## Recommendations
 
 1. **Open the compact when redundancy is first proposed, not when notice is given.** Otherwise people with short service get about a week of early help.
-2. **Let insurance run to the end of an approved course** that started within a set time, for example eight weeks after the job ended. This rewards an early start and removes a reason to drop out.
+2. **Pilot insurance that runs to the end of an approved course** started within a set time, for example eight weeks after the job ended. Whether this helps more people finish is not known, so it needs a comparison group.
 3. **Fund training on the job and personal support, not courses alone.** The Department for Work and Pensions' own evidence review finds good causal evidence for both. It finds no reliable effect of financial support by itself on jobs or pay, and no clear direct effect from guaranteed interviews. [5]
 4. **Build a comparison group into the first year.** I found no estimate of what Skills Bootcamps achieve compared with no course. The new scheme should not start with the same gap.
 

@@ -34,12 +34,20 @@ def estimate(a, claims, extra_job_losses=0.0, replacement=0.5, weeks=26, case="c
     """One year in steady state. Claims grow in proportion to redundancies."""
     today = sum(a["labour_market"]["redundancies_per_quarter"])
     observed = sum(n for _, _, n in claims) * paid_weeks(claims, 26) / 52
-    base = observed if case == "central" else a["caseload"][case]
+    award = a["benefit"]["award_at_half_pay"]
+    e = a["response"]["elasticity"]
+    if case == "central":
+        base = observed * (award * replacement / 0.5 / a["response"]["jsa_weekly"]) ** e
+    elif case == "high":
+        base = a["caseload"]["high"] * (replacement / 0.5) ** e
+    else:
+        base = a["caseload"]["low"]          # nobody claims because the benefit is larger
     growth = (today + extra_job_losses) / today
-    caseload = base * growth * paid_weeks(claims, weeks) / paid_weeks(claims, 26)
-    gross = caseload * 52 * a["benefit"]["award_at_half_pay"] * replacement / 0.5
-    return {"job_losses": today * growth, "caseload": caseload, "gross": gross,
-            "net": gross * a["offsets"]["net_share"][case]}
+    scale = growth * paid_weeks(claims, weeks) / paid_weeks(claims, 26)
+    caseload = base * scale
+    gross = caseload * 52 * award * replacement / 0.5
+    net = gross * (1 - a["offsets"]["uc_share"][case]) - a["offsets"]["jsa_spending"] * scale
+    return {"job_losses": today * growth, "caseload": caseload, "gross": gross, "net": net}
 
 
 def extra_losses(a, scenario):
@@ -61,8 +69,8 @@ def report(a, claims):
     out = ["# UK Employment Insurance: first estimate", "",
            "Written by `python3 -m aiwork.uk` from `uk_assumptions.toml`. Pounds, autumn 2026 prices, one year.", "",
            "The government has not published a rate, a length or a cost. The main case here is half of previous pay for "
-           "six months, the design reported in the press. The number of people comes from real Jobseeker's Allowance claims "
-           "that ended in 2025. **The new benefit would differ from that one, so read these as orders of magnitude, not a "
+           "six months, the design reported in the press. The number of people starts from real Jobseeker's Allowance claims "
+           "that ended in 2025 and is raised because a larger benefit attracts more claims. **The new benefit would differ from that one, so read these as orders of magnitude, not a "
            "forecast.**", "",
            "## Cost at half of previous pay for six months", "",
            "| AI job losses | Redundancies a year | People on the benefit | Gross, bn | Net, bn | Net, low to high, bn |",
@@ -72,26 +80,26 @@ def report(a, claims):
         out.append("| %s | %s | %s | %s | %s | %s to %s |" % (
             n, k(r["job_losses"]), k(r["caseload"]), bn(r["gross"]), bn(r["net"]), bn(lo["net"]), bn(hi["net"])))
     out += ["", "Net = after savings on Universal Credit and Jobseeker's Allowance. The low end is today's paid Jobseeker's "
-            "Allowance caseload with the largest savings; the high end assumes that many more people claim a larger benefit, "
-            "with the smallest savings. AI losses are added to today's redundancies; no new jobs "
+            "Allowance caseload with no extra claims; the high end is the Fabian Society's caseload."
+            " AI losses are added to today's redundancies; no new jobs "
             "are credited. The first three AI rows use the peak year of scenarios by the Tony Blair Institute: about 60,000 "
             "extra redundancies in the mid-2040s, 100,000 around 2040, 274,000 in the mid-2030s. The stress test is ours: "
-            "14% of jobs in ten years, the top of a US range.", "",
+            "IPPR's 4.4 million jobs, spread over ten years.", "",
             "## Net cost by design, bn", "", "| Share of pay | Length | Today | Worst case |", "|---|---|---|---|"]
     for rep in (0.5, 0.65, 0.8):
         for w in (13, 26):
             out.append("| %d%% | %d weeks | %s | %s |" % (rep * 100, w, bn(estimate(a, claims, 0, rep, w)["net"]),
                                                        bn(estimate(a, claims, ex["worst case"], rep, w)["net"])))
-    out += ["", "No cap beyond the one inside the average award, and no change in behaviour: a more generous benefit "
-            "would probably lengthen claims, so the higher rows are more likely too low.", "",
+    out += ["", "No cap beyond the one inside the average award, so the higher rows may be too high. "
+            "More claims and longer claims are included.", "",
             "## Training places a year for people displaced by AI", "",
-            "| AI job losses | Extra people a year | Places if 20% train | Places if 50% train | Course cost, bn |", "|---|---|---|---|---|"]
+            "| AI job losses | Extra people a year | Places if 21% train | Places if 34% train | Course cost, bn |", "|---|---|---|---|---|"]
     t = a["training"]
     for n, s in names[1:]:
         lo, hi = ex[n] * t["take_up"]["low"], ex[n] * t["take_up"]["high"]
         out.append("| %s | %s | %s | %s | %.2f to %.2f |" % (n, k(ex[n]), k(lo), k(hi),
                    lo * t["cost_per_place"]["low"] / 1e9, hi * t["cost_per_place"]["high"] / 1e9))
-    out += ["", "For scale: all Skills Bootcamps in England had {:,} starts in 2023-24.".format(t["bootcamp_starts"]), "",
+    out += ["", "The shares are from Scottish surveys of people made redundant: 21% to 34% trained afterwards. For scale: all Skills Bootcamps in England had {:,} starts in 2023-24.".format(t["bootcamp_starts"]), "",
             "## Does the income last until the course ends?", "",
             "Weeks of a %d-week course left without insurance income." % t["bootcamp_max_weeks"], "",
             "| Course starts | 13 weeks of insurance | 26 weeks of insurance |", "|---|---|---|"]
@@ -103,18 +111,20 @@ def report(a, claims):
             "during notice is possible for many people.", "",
             "## Comparison with published estimates", "",
             "| Source | Design | People | Net cost, bn |", "|---|---|---|---|",
-            "| This model, today | 50%%, 6 months, claims as for Jobseeker's Allowance now | %s | %s |" % (k(b["caseload"]), bn(b["net"])),
+            "| This model, today | 50%%, 6 months | %s | %s |" % (k(b["caseload"]), bn(b["net"])),
             "| Resolution Foundation, 2023 | 65%, 6 months, capped at median pay | 93,000 | 0.9 |",
             "| Fabian Society, 2023 | 50%, 6 months, people on Universal Credit also gain | 330,000 | 1.8 |",
             "| Think Labour, 2026 | 80%, 6 months, includes ill health, everyone claims | not given | 4.0 |",
             "| Press reports, December 2026 | about half of pay, 6 months | not given | over 1 |", "",
-            "The Resolution Foundation figures are not used as an input, so they are a fair check: similar size, somewhat "
-            "higher. Our central case is probably on the low side, because a larger benefit would attract more claims. The Fabian estimate is higher mainly because many Universal Credit claimants would also claim; if the "
+            "The caseload is a fair check on the Fabian Society's other option, 170,000 people when Universal Credit claimants "
+            "get no extra reward: ours starts from claims records and a US study, theirs from a household survey. The net costs "
+            "are not independent, because the Universal Credit savings come from the Fabian and Think Labour papers. The Fabian "
+            "figure in the table is higher mainly because many Universal Credit claimants would also claim; if the "
             "government chooses that route, use it, not ours.", "",
             "## Main gaps", "",
-            "- How many more people would claim a larger benefit. This moves the cost most: about three times between the low and "
-            "high caseloads, against 1.7 times for the savings on other benefits.",
-            "- The AI scenarios are one institute's, and they describe peak years well ahead. Costs in the next few years would be nearer the first row.",
+            "- How many more people would claim a larger benefit. This moves the cost most. The only direct measurement is "
+            "American and covers much smaller changes.",
+            "- The AI scenarios describe peak years well ahead. In June 2026 about half of firms told the ONS that AI had not changed their headcount, and under 7% in any size group reported a cut. Costs in the next few years would be nearer the first row.",
             "- The claims data include people who left work for other reasons, and people who get National Insurance credits only. "
             "They cannot be separated in the published tables.",
             "- Claims are assumed to grow in step with redundancies.",

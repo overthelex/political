@@ -13,28 +13,36 @@ status = "sourced"
 low = 56e3                                # paid Jobseeker's Allowance today: DWP benefit tables, autumn 2026, table 1c, 2025/26
 high = 170e3                              # Fabian Society 2023: caseload at 50% of pay, because more people claim a larger benefit
 status = "sourced"
-source = "Central: claims of one week or less are left out (probably withdrawn or refused), as are claims recorded as over 260 weeks (probably old records); longer claims are cut at 26 weeks"
+source = "Central: today's claims, raised by [response]. Claims of one week or less are left out (probably withdrawn or refused), as are claims recorded as over 260 weeks (probably old records); longer claims are cut at 26 weeks"
 
 [benefit]
 award_at_half_pay = 316.9                 # average weekly award at 50% of previous pay
 status = "derived"
 source = "Fabian Society 2023: modelled average award of 260 a week at 50% with a cap of 30,000 a year (2022/23), raised by growth in average pay (ONS KAB9) from 2022/23 to October 2026"
 
+# How the number of payments grows when the weekly benefit grows: 0.62 means 10% more benefit, 6.2% more payments.
+[response]
+elasticity = 0.62
+jsa_weekly = 95.55                        # GOV.UK, Jobseeker's Allowance, age 25 or over
+status = "sourced"
+source = "McQuillan and Moore, November 2025, Washington State: 4.7% more people claim, 6.2% more payments. American, and measured on small changes; here the benefit more than triples, so this is a long stretch"
+
 [offsets]
-net_share = { low = 0.33, central = 0.45, high = 0.57 }  # net cost / gross cost, after savings on Universal Credit and JSA
+jsa_spending = 314.9e6                    # DWP benefit tables, autumn 2026, 2026/27 forecast; replaced by the new benefit
+uc_share = { low = 0.425, central = 0.39, high = 0.36 }  # Universal Credit saved per pound of the new benefit
 status = "derived"
-source = "Low: Think Labour 2026, 4.0 net of 12.0 gross. High: Fabian Society 2023, 1.3bn net for 170,000 people at 260 a week (their option without extra reward in Universal Credit). Central: the midpoint, our choice"
+source = "Low cost case: Think Labour 2026, 5.1bn of 12.0bn. High cost case: Fabian Society 2023, 170,000 people at 260 a week, 1.3bn net, less 170m of JSA. Central: the midpoint. Both are modelled on household surveys. For comparison, Fabian find that 48% of people eligible for JSA receive Universal Credit"
 
 # Extra redundancies a year caused by AI, in the peak year of each scenario.
 [displacement]
-per_year = { low = 60e3, central = 100e3, high = 274e3, stress = 419e3 }
+per_year = { low = 60e3, central = 100e3, high = 274e3, stress = 440e3 }
 status = "sourced"
-source = "Tony Blair Institute, The Impact of AI on the Labour Market: slowest scenario about 60,000 (peak in the mid-2040s), best guess close to 100,000 (around 2040), worst 274,000 (mid-2030s). Stress is not from that report: 14% of UK employee jobs over ten years, the upper US estimate in assumptions.toml"
+source = "Tony Blair Institute, The Impact of AI on the Labour Market: slowest scenario about 60,000 (peak in the mid-2040s), best guess close to 100,000 (around 2040), worst 274,000 (mid-2030s). Stress: IPPR 2024, central scenario for the later wave of AI, 4.4 million jobs; spreading it over ten years is our choice. Cross-check: NFER, 1 to 3 million fewer jobs in declining occupations by 2035"
 
 [training]
-take_up = { low = 0.20, high = 0.50 }     # US programmes, see assumptions.toml
+take_up = { low = 0.21, high = 0.34 }     # Scotland, people made redundant who then trained: 21-22% in 2020, 33-34% in 2022, 23% in 2024
 cost_per_place = { low = 1930.0, high = 3591.0 }
 bootcamp_starts = 60410                   # England, April 2023 to March 2024, Department for Education
 bootcamp_max_weeks = 16
 status = "sourced"
-source = "Low cost: 82m spent / 42,430 starters, 2022-23 (our division; FE Week). High cost: average per learner in London, 2022-23 (FE Week, 30 May 2025). Neither includes mentoring or living costs"
+source = "Take-up: PACE Client Experience Surveys 2022 and 2024 (Scottish Government, Skills Development Scotland); clients of a redundancy service, any training outside that service. Low cost: 82m spent / 42,430 starters, 2022-23 (our division; FE Week). High cost: average per learner in London, 2022-23 (FE Week, 30 May 2025). Neither includes mentoring or living costs"

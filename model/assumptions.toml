@@ -58,3 +58,48 @@ take_up = 0.25                    # share of displaced workers who enrol
 completion_rate = 0.70
 status = "placeholder"
 source = "none: to be replaced by the costed training plan"
+
+# Which occupations count as retraining targets ("can work with AI").
+[targeting]
+exposure_threshold = 0.5
+status = "placeholder"
+source = "none: working boundary proposed 2026-12-28; a parameter, not a norm"
+
+# Labour market around the displaced group.
+[labor_market]
+labor_force = 170e6
+baseline_unemployment_rate = 0.043
+u4_minus_u3 = 0.003              # U-4 adds discouraged workers
+status = "unverified"
+source = "from memory of BLS figures; to be read from BLS data"
+
+# Rules common to the unemployment-insurance reforms (Wyden title I, Kelly title V).
+[ui_reform]
+replacement_rate = 0.75
+max_benefit_share_of_average_wage = 0.6667
+min_weeks = 26
+recipiency_rate = 0.50           # share of the unemployed who would receive benefits after wider eligibility
+status = "placeholder"
+source = "rates from the bill texts; recipiency is a guess"
+
+# Training timing, for bills that pay income during training.
+[training_timing]
+enroll_week = 8                  # weeks unemployed before the course starts
+status = "placeholder"
+source = "none"
+
+# AI industry, tax bases. Press figures conflict; treat as order of magnitude.
+[ai_industry]
+us_ai_service_receipts = 120e9   # per year, all firms
+receipts_growth = 0.40           # per year
+firm_shares = [0.40, 0.35, 0.10, 0.05, 0.04, 0.03, 0.02, 0.01]  # split of receipts across firms
+us_digital_ad_revenue = 294.6e9
+ad_revenue_growth = 0.10
+ad_covered_share = 0.80          # share earned by firms above the Kelly thresholds
+ai_datacenter_capex = 500e9      # US, per year
+capex_growth = 0.15
+capex_equipment_share = 0.60     # share that is 5-year equipment eligible for bonus depreciation
+corporate_tax_rate = 0.21
+taxable_share = 0.70             # share of that capex held by firms with taxable income
+status = "unverified"
+source = "press: OpenAI + Anthropic run-rates about $105-140 billion in late 2026 (Axios, Bloomberg, State of AI Report, not comparable); hyperscaler capex about $725 billion for 2026 worldwide (FT via press); US digital ad revenue $294.6 billion in 2025 (IAB/PwC). Shares and growth rates are guesses."

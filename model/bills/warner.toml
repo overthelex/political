@@ -1,0 +1,15 @@
+name = "National Workforce Transition Fund Act"
+sponsor = "Warner (D)"
+number = "S. 5055, 2026-07-21"
+text = "mark-warner/official/2026-07-21-s5055-national-workforce-transition-fund-act-bill-text.md"
+read = "summary by the collection agent from the bill text; mechanism not re-read"
+
+[[revenue]]
+kind = "bonus_depreciation"
+years = 5
+note = "AI data-center property loses 100% first-year write-off; the revenue increase goes to the Fund for 5 years, then the act ends."
+
+[[spending]]
+kind = "fund_training"
+payer = "fund"
+note = "Board directs the Fund to individual training accounts, training grants, sector partnerships, employer retention grants."

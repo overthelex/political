@@ -1,0 +1,16 @@
+name = "American A.I. Sovereign Wealth Fund Act"
+sponsor = "Sanders (I)"
+number = "S. 4825, 2026-06-18"
+text = "bernie-sanders/official/2026-06-18-s4825-american-ai-sovereign-wealth-fund-act-bill-text.md"
+read = "summary by the collection agent from the bill text; fund value from his floor remarks of 2026-06-22"
+
+[[revenue]]
+kind = "equity_fund"
+sponsor_value = 7e12
+payout_rate = 0.05
+note = "Treasury holds 50% of the equity of AI companies with over $200 million in AI receipts. Up to 5% of the fund's value may be appropriated each year. The $7 trillion value is the sponsor's own estimate, not ours."
+
+[[spending]]
+kind = "fund_general"
+payer = "fund"
+note = "Direct payments, health care, education and housing, as Congress provides. No amount per person in the text."

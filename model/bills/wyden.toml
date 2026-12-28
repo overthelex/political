@@ -1,0 +1,30 @@
+name = "Stability and Opportunity for Workers Act"
+sponsor = "Wyden (D), with Schumer, Bennet, Warren"
+number = "draft GOE26485, released 2026-10-23"
+text = "ron-wyden/official/2026-10-23-stability-and-opportunity-for-workers-act-section-by-section.md"
+read = "section-by-section read in full; bill text not read line by line"
+
+[[spending]]
+kind = "ui_reform"
+payer = "states"
+note = "Sec. 101-103: at least 26 weeks, 75% of high-quarter wages, maximum at least two-thirds of the state average weekly wage."
+
+[[spending]]
+kind = "transition_wages"
+payer = "federal"
+extra_weeks = 26
+max_program_weeks = 52
+note = "Sec. 301: 26 more weeks at the unemployment benefit amount for people in full-time approved training, after regular benefits run out."
+
+[[unscored]]
+item = "Extended Benefits made fully federal, with triggers from 5.5% unemployment (title II)"
+reason = "needs state-level unemployment paths"
+[[unscored]]
+item = "Jobseeker Allowance, $250 a week for 26 weeks, for people outside unemployment insurance (title IV)"
+reason = "covers all uninsured job seekers, not only those displaced by AI"
+[[unscored]]
+item = "Transition Scholarship pilot, $25 per dependent, short-time compensation, EITC change"
+reason = "no amounts in the summary, or not specific to AI displacement"
+[[unscored]]
+item = "Data-center gross-receipts tax (separate discussion draft)"
+reason = "the rate is left 'to be determined' in the draft"

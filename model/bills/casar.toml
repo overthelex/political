@@ -1,0 +1,18 @@
+name = "AI Tax and Work Protection Act"
+sponsor = "Casar (D), with Foushee, Jacobs"
+number = "H.R. 10044, 2026-08-06"
+text = "greg-casar/official/2026-08-06-hr10044-ai-tax-and-work-protection-act-bill-text.md"
+read = "summary by the collection agent from the bill text"
+
+[[revenue]]
+kind = "token_tax"
+token_rate = 0.02
+revenue_rate = 0.03
+threshold = 0.05
+second_threshold = 0.07
+note = "Greater of 2% of token value or 3% of AI-service revenue. Above 5% unemployment (U-4, highest of 3 years) add the excess over 5%; above 7% add twice the excess. Scored on revenue, the larger base rate."
+
+[[spending]]
+kind = "fund_jobs"
+payer = "fund"
+note = "All receipts go to a Work Protection Administration: grants for jobs in child care, education, health, elder care."

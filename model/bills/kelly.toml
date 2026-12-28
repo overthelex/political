@@ -1,0 +1,34 @@
+name = "Make AI Work for Americans Act (AI Horizon Fund)"
+sponsor = "Kelly (D)"
+number = "S. 5518, 2026-09-24"
+text = "mark-kelly/official/2026-09-24-make-ai-work-for-americans-act-section-by-section.md"
+read = "section-by-section read in full; usage-tax unit checked in the bill text"
+
+[[revenue]]
+kind = "ad_tax"
+rate = 0.05
+note = "Sec. 201: 5% of US digital advertising revenue of the largest companies."
+
+[[revenue]]
+kind = "usage_tax"
+dollars_per_million_units = 1.10
+unit_kilobytes = 10
+note = "Sec. 202: $1.10 per 1,000,000 units of 10 kilobytes of generated content."
+
+[[spending]]
+kind = "ui_topup"
+payer = "fund"
+state_floor = 0.40
+note = "Title V, only after the Council declares a significant AI disruption: 26 weeks, 75% replacement; states pay 40%, the Fund the rest. Scored as if declared from year 1."
+
+[[spending]]
+kind = "fund_training"
+payer = "fund"
+note = "Remaining money: national service jobs at $20 an hour or more, entrepreneurship programmes, workforce training. Scored as training places for comparison."
+
+[[unscored]]
+item = "Excess profits tax: 50% of profits above 40% of gross receipts, AI companies over $100 million (sec. 203)"
+reason = "needs profit margins by firm; depends on whether chip makers and cloud providers are covered"
+[[unscored]]
+item = "At least $225 million a year for unemployment-system modernisation (sec. 505)"
+reason = "administrative, small"

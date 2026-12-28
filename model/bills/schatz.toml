@@ -1,0 +1,28 @@
+name = "FUTURE of Workers Act"
+sponsor = "Schatz (D), with Booker"
+number = "S. 5664, 2026-09-30"
+text = "brian-schatz/official/2026-09-30-s5664-future-of-workers-act-bill-text.md"
+read = "numeric provisions read in the bill text; eligibility rules not read"
+
+[[revenue]]
+kind = "tiered_receipts_tax"
+floor = 50e6
+tiers = [[500e6, 0.04], [5e9, 0.06], [1e99, 0.08]]
+first_year_factor = 0.5
+note = "4% of US AI receipts from $50 million to $500 million, 6% to $5 billion, 8% above; half rates in the first year."
+
+[[spending]]
+kind = "income_payments"
+payer = "federal"
+share_of_prior_income = 0.85
+max_years = 3
+annual_cap = 60e9
+admin_share = 0.05
+note = "Worker Adaptation and Training Program: monthly payments up to 85% of prior income, up to 3 years; $60 billion a year authorised, up to 5% for administration."
+
+[[unscored]]
+item = "Employer contribution tied to a displacement ratio, up to 2%, and a tax on taxable income of covered employers (2/4/6%)"
+reason = "needs employer-level data"
+[[unscored]]
+item = "Relocation aid up to $10,000, wage subsidies after placement (75/75/75/50/25% of the wage gap), health coverage, 25% upskilling credit"
+reason = "needs placement and wage-loss data"

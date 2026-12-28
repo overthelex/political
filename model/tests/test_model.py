@@ -69,8 +69,8 @@ def test_exposure_averages_subcodes(tmp_path):
 
 def test_assumptions_have_status_and_source():
     a = data.load_assumptions()
-    leaves = [a["exposure"], a["reemployment"], a["unemployment_insurance"], a["training"], *a["scenarios"].values()]
-    assert all(x["status"] in ("placeholder", "sourced") and x["source"] for x in leaves)
+    leaves = [v for k, v in a.items() if k != "scenarios"] + list(a["scenarios"].values())
+    assert all(x["status"] in ("placeholder", "unverified", "sourced") and x["source"] for x in leaves)
     assert set(a["scenarios"]) == {"low", "mid", "high"}
 
 

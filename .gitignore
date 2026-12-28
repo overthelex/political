@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+# full texts are copyrighted: local only
+andrew-yang/raw/
+andrew-yang/texts/

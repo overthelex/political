@@ -75,6 +75,8 @@ This agrees with the main points of our [US memo](../memo/training-that-works.md
 3. How should "technology puts your job at risk" be defined, so that help starts early without covering everyone?
 4. How will the compact be evaluated from the first year?
 
+A first estimate for questions 1 and 2 is in [model/results/uk_employment_insurance.md](../model/results/uk_employment_insurance.md).
+
 ## Sources
 
 - Hope for Britain: https://www.gov.uk/government/publications/hope-for-britain (pages 146 to 149)

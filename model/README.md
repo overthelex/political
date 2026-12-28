@@ -65,3 +65,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q
 ```
 
 Python 3.11+ and pytest; no other packages.
+
+## United Kingdom
+
+`uk_assumptions.toml` and `aiwork/uk.py` estimate the Employment Insurance promised in *Hope for Britain*: people covered, cost, training places. Result: [results/uk_employment_insurance.md](results/uk_employment_insurance.md). Rebuild with `python3 -m aiwork.uk`. It shares only the benefit-spell formula with the US model.

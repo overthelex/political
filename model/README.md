@@ -13,7 +13,8 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 - `aiwork/cost.py`: unemployment spells, capped weekly benefit, income support, training.
 - `aiwork/bills.py`: the tax and spending rules (tiered receipts tax, token tax that rises with unemployment, advertising tax, loss of bonus depreciation, equity fund payout, unemployment-insurance reform and top-up, transition wages, capped income payments) and the side-by-side score.
 - `aiwork/report.py`: writes [results/point_estimates.md](results/point_estimates.md).
-- `tests/`: 21 unit tests.
+- `aiwork/observed.py`: observed unemployment-insurance figures from the downloaded data.
+- `tests/`: 23 unit tests.
 
 ## Results so far
 
@@ -25,17 +26,27 @@ Status (2026-12-28): the base layer only. No bill is scored yet and no scenario 
 
 ## Data
 
-- `data/exposure/`: Eloundou et al. (2023) exposure scores, included (MIT licence).
-- `data/oews/`: employment and wages by occupation, May 2025, included (public domain). 830 occupations, 155.5 million jobs.
-- Joined: 771 occupations (143.8 million jobs, 92%) have an exposure score. 59 occupations (11.7 million jobs) do not, because the two sources use different versions of the occupation codes; they count as zero exposure.
+- `data/exposure/`: Eloundou et al. (2023) exposure scores (MIT licence).
+- `data/oews/`: employment and wages by occupation, May 2025: 830 occupations, 155.5 million jobs.
+- `data/bls/`: ten monthly labour-market series from the BLS public data API; refresh with `tools/fetch_bls.py`.
+- `data/dol/`: unemployment-insurance payments by state, Labor Department report ETA 5159.
+- Exposure coverage: 771 occupations match directly; 12 are OEWS groups of detailed codes and take the mean of their parts; 46 "All Other" occupations (2.0 million jobs) are imputed from their broad group; 1 has no score.
+- [data/DATA_PLAN.md](data/DATA_PLAN.md): what is still missing and how to get it.
+
+## What is sourced now
+
+- Labour force, unemployment rate, U-4 gap (BLS).
+- Benefit level ($499 a week), weeks paid (15.9), share who use up benefits (41%), recipiency (21% to 25%) (Labor Department).
+- Job-finding rate of 0.039 a week from mean duration of unemployment; it reproduces weeks paid (16.5 against 15.9) and exhaustion (36% against 41%).
+
+Still guesses: scenario intensity, growth of AI receipts, everything about training, recipiency after reform.
 
 ## Not done yet
 
-- Sourced values in place of the placeholders, first of all the growth of AI receipts, which drives every revenue figure.
-- Crosswalk for the 59 occupations without an exposure score (largest: home health and personal care aides, 4.3 million).
+- Missing data: see [data/DATA_PLAN.md](data/DATA_PLAN.md).
 - The unscored parts of each bill, listed in the results file.
-- Bill texts re-read line by line where the file says the summary was used.
-- Ranges from many draws of the assumptions; these run on the servers, not on a laptop.
+- A line-by-line read of the Warner, Casar and Sanders texts.
+- Ranges from many draws of the assumptions; these run on servers, not on a laptop.
 
 ## Tests
 

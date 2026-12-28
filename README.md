@@ -4,4 +4,5 @@ Research notes on the public writing of political figures: summaries of their ar
 
 - [andrew-yang/](andrew-yang/): Andrew Yang, 432 posts indexed, arguments by topic.
 - [landscape/ai-and-work.md](landscape/ai-and-work.md): US politicians and bills on AI, jobs, retraining and the safety net.
-- [model/](model/): cost model for the bills (base layer: data loaders, assumptions, cost primitives).
+- [model/](model/): cost model for six bills, with data, sources, [ranges](model/results/ranges.md) and limits.
+- [memo/](memo/training-that-works.md): two-page memo for Senate staff on retraining that works ([PDF](memo/training-that-works.pdf)).

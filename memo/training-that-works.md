@@ -1,0 +1,51 @@
+# Retraining workers displaced by AI: pay for what works
+
+**For:** staff working on S. 5055 (Warner), S. 5518 (Kelly), S. 5664 (Schatz) and the Stability and Opportunity for Workers Act (Wyden draft)
+**From:** AI and Work policy project, github.com/overthelex/political
+**Date:** 28 December 2026
+
+## Summary
+
+Four Senate proposals would pay for retraining, or for income during retraining, when AI displaces workers. Course fees are a small part of the money at stake. The larger risk is paying for courses that do not lead to work: the main federal experiment on publicly funded training found no gain in employment or earnings after 30 months, though its authors call that evidence inconclusive. Programs built with employers did much better. We suggest four changes that would steer money toward the second kind.
+
+## What the evidence says
+
+- **Standard publicly funded training: no gain found.** The Labor Department's randomized study of the WIA Adult and Dislocated Worker programs found that training "does not have positive impacts in the 30 months after study enrollment." The authors call this evidence inconclusive, because many people in the comparison groups trained too. About two in five trainees who prepared for a specific occupation found a job in it. [1]
+- **One-to-one staff help: it worked.** In the same study, career counseling and job-search help from staff raised earnings by 7 to 20 percent, at low cost. [1]
+- **Training built with employers: large gains.** Randomized evaluations of sector programs found earnings gains of 12 to 34 percent, mainly from better-paid jobs. These programs train for named occupations, screen applicants and help with placement. [2] Screening means the results may not carry over to every displaced worker.
+
+## What it could cost
+
+If AI displaces 9 percent of jobs over ten years (a published forecast; our range is 3 to 14 percent), about 14 million people would have to change jobs. Course fees for those who want training would come to about **$27 billion over ten years, with a range of $8 to $71 billion**. That excludes income support, which costs more: the income payments in S. 5664 alone come to about $122 billion, range $44 to $247 billion.
+
+Capacity is a tighter limit than fees. If one in five displaced workers trained, that would be about 280,000 people a year. The WIOA Dislocated Worker program trained 37,119 in program year 2024. [3]
+
+These figures come from an open model. Most of its input ranges are our judgment, so read them as orders of magnitude, not as a forecast or a budget score.
+
+## Where the bills stand
+
+| Bill | What it does on training | Gap |
+|---|---|---|
+| **Warner**, S. 5055 | Training accounts, state grants and sector partnerships; priority for programs where employers commit to interview or hire | The employer-commitment priority covers the partnership grants, not the training accounts |
+| **Kelly**, S. 5518 | Community college grants with employer partners and an evaluation that may use control groups; training accounts of at least $7,000 | The evaluation covers the college grants, not the training accounts |
+| **Schatz**, S. 5664 | Career counseling, retraining in in-demand fields and income of up to 85 percent of past pay | We found no evaluation requirement for the program |
+| **Wyden**, draft | 26 more weeks of benefits for people in full-time approved training | A course can qualify by its type of provider alone, without evidence of results |
+
+## Recommendations
+
+1. **Extend the employer-commitment test to training accounts.** Give priority to courses where employers have committed to interview or hire graduates, as S. 5055 already does for partnerships.
+2. **Fund staff help first.** Offer career counseling before a course is chosen and job-search help after it. S. 5664 already includes counseling; the other bills could make it a standard step.
+3. **Require a comparison group from the start.** Apply the evaluation language in S. 5518 to all training money, and report within three years so that Congress can move funds to what works.
+4. **Start training earlier.** In the federal study, trainees typically enrolled near the end of the third month. A course that starts in week 13 and lasts up to 13 weeks fits within 26 weeks of regular benefits. Later starts or longer courses need extra weeks of support, such as those in the Wyden draft.
+
+## What we do not know
+
+- **How many jobs AI will displace.** Published forecasts range widely, and none rests on observed losses of this size.
+- **Which occupations to train for.** Two measures of exposure to AI disagree on some jobs. Paralegals rank high on one and near the bottom on the other. Employers' hiring plans are a better guide than either score.
+- **Whether sector programs can grow to this scale** and keep their results.
+
+## Sources
+
+[1] Mathematica for the U.S. Department of Labor, *Providing Public Workforce Services to Job Seekers: 30-Month Impact Findings*, 2017. [2] Katz, Roth, Hendra and Schaberg, *Why Do Sectoral Employment Programs Work?*, NBER Working Paper 28248 (abstract), and the J-PAL evidence review, 2022. [3] U.S. Department of Labor, WIOA performance data, program year 2024. Bills: official texts and section-by-section summaries. Method, assumptions and code: `model/` in the repository above.
+
+*Prepared with the help of Claude, an AI system made by Anthropic. Anthropic would pay some of the taxes proposed in these bills; this memo takes no position on them.*

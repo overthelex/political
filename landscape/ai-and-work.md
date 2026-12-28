@@ -13,18 +13,18 @@ Details come from secondary sources and sometimes conflict; check bill texts on 
 | Mark Kelly | D, Senate | Make AI Work for Americans Act / AI Horizon Fund (Sept 2026) | Taxes on large AI companies pay for workforce training, paid career paths and higher unemployment benefits. |
 | Brian Schatz | D, Senate | FUTURE of Workers Act, S. 5664 (Sept 30, 2026) | Federal retraining and support program for workers displaced by automation or AI, with automatic federal action when unemployment is elevated. |
 | Jim Banks, John Hickenlooper | R and D, Senate | AI Workforce PREPARE Act | Labor Department hires AI experts, runs an AI Workforce Research Hub, tracks job moves and sets benchmarks for which tasks need retraining. |
-| Trump administration, Labor Department | R, executive | AI Action Plan (July 2025) and follow-ups | AI literacy framework (Feb 2026), free text-message AI course (Mar 2026), AI in registered apprenticeships (Apr 2026), goal of one million apprentices. |
+| Trump administration, Labor Department | R, executive | AI Action Plan (July 2025) and follow-ups | AI literacy framework (Feb 2026), free text-message AI course (Mar 2026), AI in registered apprenticeships (Apr 2026). The plan also calls for retraining funds for workers displaced by AI and tax-free AI training paid by employers. The goal of one million apprentices comes from a 2025 order on skilled trades, not from an AI programme. |
 
 ## Governors
 
 | Who | State | Action |
 |---|---|---|
-| Kathy Hochul (D) | New York | AI Jobs Institute in Queens, aim of 40,000 people trained by 2032; FutureWorks Commission report (Dec 2026). |
-| Gavin Newsom (D) | California | Executive order of May 21, 2026: agencies study severance standards, transition support and an AI update of job training. |
-| Josh Shapiro (D) | Pennsylvania | Executive order (May 2026) on policies for white-collar workers facing AI job loss, written with unions and industry. |
-| Wes Moore (D) | Maryland | $4 million for upskilling and paid internships; AI framework with emphasis on workforce support. |
-| Connecticut, Arkansas | both parties | Pilots with RAISE US that train workers to work with AI. |
-| National Governors Association | both parties | "AI and the Future of Work" roadmap, 27 states and territories. |
+| Kathy Hochul (D) | New York | AI Jobs Institute in Long Island City, Queens (2026-10-22): up to 40,000 people trained by 2032, $10 million of public money. FutureWorks Commission report (2026-12-16) with 21 recommendations, the first being a wage insurance pilot. Checked against the state releases. |
+| Gavin Newsom (D) | California | Executive Order N-6-26 (2026-05-21): sets deadlines for studies, not benefits: an unemployment-insurance dashboard in 90 days, recommendations on layoff notice and the safety net (including severance) in 180 days, a review of training programmes by 2026-10-15. Later signed SB 951 on notice of technological displacement (2026-09-30). Checked against the order. |
+| Josh Shapiro (D) | Pennsylvania | Reported by the press to have signed an order in May 2026 on white-collar workers facing AI job loss; no such order was found on pa.gov, so this is unconfirmed. Confirmed: a 2023 order on AI use in state government, and Executive Order 2026-05 (2026-08-18) on data-centre requirements. |
+| Wes Moore (D) | Maryland | $4 million (2026-02-18): $2.5 million for internships and upskilling, $1.5 million for cyber training. Partnership with RAISE US (2026-06-25) on incentives for companies to retrain workers. AI framework (2026-09-22) with "centre workers" as one of three principles. Checked against the state releases. |
+| Connecticut, Arkansas, Maryland, Utah | both parties | RAISE US pilot states. Connecticut announced on 2026-06-29; no Arkansas release was found. |
+| National Governors Association | both parties | "AI and the Future of Work" roadmap (released 2026-12-08), 27 states and territories; not prescriptive; suggests tracking worker transitions with unemployment insurance and wage records. |
 
 ## Tax AI and share the proceeds
 
@@ -42,7 +42,7 @@ Details come from secondary sources and sometimes conflict; check bill texts on 
 |---|---|---|
 | Josh Hawley, Mark Warner | R and D, Senate | AI-Related Job Impacts Clarity Act: companies report layoffs caused by AI. |
 | Steven Horsford | D, House | Bill on transparency of AI-driven layoffs. |
-| Ron DeSantis | R, Florida governor | Warns white-collar jobs may become obsolete; state "AI Bill of Rights". |
+| Ron DeSantis | R, Florida governor | Reported to warn that white-collar jobs may become obsolete. His "AI Bill of Rights" proposal (2025-12-04) has no measures on jobs or workers: it covers chatbots, insurers and data centres. |
 | JD Vance | R, Vice President | Pro-industry; says robots complement blue-collar workers; reported to prefer giving people a stake in AI companies over cash payments. |
 
 ## Sources

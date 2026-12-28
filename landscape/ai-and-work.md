@@ -1,0 +1,66 @@
+# US politicians working on AI and jobs
+
+Compiled on 2026-12-28 from news coverage and official pages. Working question: who is trying to align the social safety net with training people for work that uses AI?
+
+Details come from secondary sources and sometimes conflict; check bill texts on congress.gov before citing. None of the bills below has passed a chamber.
+
+## Closest to "safety net tied to retraining"
+
+| Who | Party, office | Proposal | What it does |
+|---|---|---|---|
+| Ron Wyden (with Schumer, Bennet, Warren) | D, Senate | Stability and Opportunity for Workers Act (text released Oct 2026) | Temporary income support for displaced workers while they retrain, tuition assistance, wider unemployment insurance (52 weeks if unemployment reaches 8.5%), a jobseeker's allowance for gig workers. Sources differ on the length of income support (26 extra weeks vs up to two years). |
+| Mark Warner | D, Senate | National Workforce Transition Fund Act (July 2026, reported as S. 5055) | A fund for retraining and personal training accounts, paid for by limiting tax write-offs for AI data centers; a board chaired by the Labor Secretary publishes a yearly transition plan. |
+| Mark Kelly | D, Senate | Make AI Work for Americans Act / AI Horizon Fund (Sept 2026) | Taxes on large AI companies pay for workforce training, paid career paths and higher unemployment benefits. |
+| Brian Schatz | D, Senate | FUTURE of Workers Act, S. 5664 (Sept 30, 2026) | Federal retraining and support program for workers displaced by automation or AI, with automatic federal action when unemployment is elevated. |
+| Jim Banks, John Hickenlooper | R and D, Senate | AI Workforce PREPARE Act | Labor Department hires AI experts, runs an AI Workforce Research Hub, tracks job moves and sets benchmarks for which tasks need retraining. |
+| Trump administration, Labor Department | R, executive | AI Action Plan (July 2025) and follow-ups | AI literacy framework (Feb 2026), free text-message AI course (Mar 2026), AI in registered apprenticeships (Apr 2026), goal of one million apprentices. |
+
+## Governors
+
+| Who | State | Action |
+|---|---|---|
+| Kathy Hochul (D) | New York | AI Jobs Institute in Queens, aim of 40,000 people trained by 2032; FutureWorks Commission report (Dec 2026). |
+| Gavin Newsom (D) | California | Executive order of May 21, 2026: agencies study severance standards, transition support and an AI update of job training. |
+| Josh Shapiro (D) | Pennsylvania | Executive order (May 2026) on policies for white-collar workers facing AI job loss, written with unions and industry. |
+| Wes Moore (D) | Maryland | $4 million for upskilling and paid internships; AI framework with emphasis on workforce support. |
+| Connecticut, Arkansas | both parties | Pilots with RAISE US that train workers to work with AI. |
+| National Governors Association | both parties | "AI and the Future of Work" roadmap, 27 states and territories. |
+
+## Tax AI and share the proceeds
+
+| Who | Party, office | Proposal |
+|---|---|---|
+| Bernie Sanders | I, Senate | American AI Sovereign Wealth Fund Act (June 2026): one-time 50% stock levy on large AI companies into a public fund, about $1,000 a year per person; also calls for a pause in AI development. |
+| Greg Casar, Valerie Foushee, Sara Jacobs | D, House | AI Tax and Work Protection Act, H.R. 10044 (Aug 2026): token tax from 2%, rising as unemployment passes 5%; funds a Work Protection Administration. |
+| Ruben Gallego | D, Senate | Economic plan (Oct 2026): New Deal-style public service jobs for displaced workers, funded by taxing AI; taxes on data centers; longer layoff notice. |
+| Elizabeth Warren | D, Senate | Tax Big Tech and billionaires to fund unemployment insurance for displaced workers. |
+| Andrew Yang | Forward Party | Tax AI, lift taxes on labor, universal basic income. See [andrew-yang/THESES.md](../andrew-yang/THESES.md). |
+
+## Measure first, or sceptical of the industry
+
+| Who | Party, office | Position |
+|---|---|---|
+| Josh Hawley, Mark Warner | R and D, Senate | AI-Related Job Impacts Clarity Act: companies report layoffs caused by AI. |
+| Steven Horsford | D, House | Bill on transparency of AI-driven layoffs. |
+| Ron DeSantis | R, Florida governor | Warns white-collar jobs may become obsolete; state "AI Bill of Rights". |
+| JD Vance | R, Vice President | Pro-industry; says robots complement blue-collar workers; reported to prefer giving people a stake in AI companies over cash payments. |
+
+## Sources
+
+- https://www.shrm.org/topics-tools/news/unemployment-compensation-bill-ai-displaced-workers
+- https://www.cbsnews.com/news/ai-layoffs-congress-bills-unemployment-benefits-tax/
+- https://www.warner.senate.gov/wp-content/uploads/2026/07/National-Workforce-Transition-Fund-Act.pdf
+- https://rollcall.com/2026/09/25/tech-taxes-would-drive-kellys-labor-focused-ai-horizon-fund/
+- https://ailawtracker.org/bills/congress-119-s-5664
+- https://www.banks.senate.gov/news/in-the-news/lawmakers-want-better-data-on-ais-workforce-impacts/
+- https://www.dol.gov/newsroom/releases/eta/eta20260401
+- https://www.governor.ny.gov/news/governor-hochul-announces-launch-ai-jobs-institute-prepare-new-yorkers-jobs-future
+- https://www.gov.ca.gov/2026/05/21/governor-newsom-signs-first-of-its-kind-executive-order-to-prepare-workers-and-businesses-for-potential-ai-disruption/
+- https://www.nga.org/news/press-releases/nga-releases-ai-and-the-future-of-work-roadmap/
+- https://www.sanders.senate.gov/?p=102111
+- https://www.congress.gov/bill/119th-congress/house-bill/10044/text
+- https://www.semafor.com/article/10/06/2026/gallego-rolls-out-ambitious-plan-to-insulate-workers-against-ai
+- https://keyt.com/politics/cnn-us-politics/2026/12/05/what-2028-democrats-would-do-about-ai/
+- https://www.nbcnews.com/politics/elections/politicians-attention-white-collar-workers-rcna259447
+- https://www.governance.ai/research-paper/how-congress-is-approaching-ais-labor-market-impacts
+- https://www.everycrsreport.com/files/2026-11-18_R49520_89f5bd00177f068d1c0bfa42cffcb1cfe4d0f36c.pdf

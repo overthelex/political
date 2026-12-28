@@ -22,8 +22,12 @@ SERIES = {
 }
 
 
-def main(start="2017", end="2026"):
-    body = json.dumps({"seriesid": list(SERIES), "startyear": start, "endyear": end})
+STATE_FIPS = ("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 "
+              "44 45 46 47 48 49 50 51 53 54 55 56 72").split()
+
+
+def fetch(series, start, end):
+    body = json.dumps({"seriesid": series, "startyear": start, "endyear": end})
     raw = subprocess.run(["curl", "-sS", "-m", "90", "-H", "Content-Type: application/json", "-d", body,
                           "https://api.bls.gov/publicAPI/v1/timeseries/data/"], capture_output=True, text=True, check=True).stdout
     r = json.loads(raw)
@@ -34,14 +38,27 @@ def main(start="2017", end="2026"):
         for d in s["data"]:
             if d["period"].startswith("M") and d["period"] != "M13" and d["value"] not in ("-", ""):
                 rows.append((s["seriesID"], d["year"], d["period"][1:], d["value"]))
-    rows.sort()
+    return sorted(rows), r["message"]
+
+
+def save(rows, name):
     OUT.mkdir(exist_ok=True)
-    with open(OUT / "series.csv", "w", newline="") as f:
+    with open(OUT / name, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["series_id", "year", "month", "value"])
         w.writerows(rows)
+
+
+def main(start="2017", end="2026"):
+    rows, message = fetch(list(SERIES), start, end)
+    save(rows, "series.csv")
+    ids = ["LASST%s0000000000003" % f for f in STATE_FIPS]      # state unemployment rate, seasonally adjusted
+    states = []
+    for i in range(0, len(ids), 25):
+        states += fetch(ids[i:i + 25], start, end)[0]
+    save(sorted(states), "state_unemployment.csv")
     (OUT / "series_names.json").write_text(json.dumps(SERIES, indent=1) + "\n")
-    return rows, r["message"]
+    return rows, message
 
 
 if __name__ == "__main__":

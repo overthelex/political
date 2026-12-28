@@ -10,37 +10,43 @@ source = "Eloundou et al. 2023, GPT-4 ratings, beta definition"
 # Displacement scenarios.
 # intensity: share of exposed work that has become job loss by the end of the horizon.
 # midpoint_year, steepness: logistic adoption curve, years from the start.
+# displaced_share is the share of all jobs displaced by the horizon, from published estimates.
+# intensity turns it into the share of exposed work lost: displaced_share / employment-weighted mean exposure (0.341).
+# The year-by-year path (midpoint_year, steepness) is a guess in all three scenarios.
 [scenarios.low]
-intensity = 0.05
+displaced_share = 0.03
+intensity = 0.0879
 horizon_years = 10
 midpoint_year = 6.0
 steepness = 0.8
-status = "placeholder"
-source = "none: illustrative lower case"
+status = "sourced"
+source = "Goldman Sachs Research, August 2025: lower end of its 3-14% range of US workers displaced (evidence/README.md)"
 
 [scenarios.mid]
-intensity = 0.15
+displaced_share = 0.09
+intensity = 0.2638
 horizon_years = 10
 midpoint_year = 5.0
 steepness = 0.9
-status = "placeholder"
-source = "none: illustrative middle case"
+status = "unverified"
+source = "Goldman Sachs Research, 22 October 2026: about 9% of US workers over a decade, up from 6-7%. Known only from press coverage; the report itself was not read (evidence/README.md)"
 
 [scenarios.high]
-intensity = 0.40
+displaced_share = 0.14
+intensity = 0.4104
 horizon_years = 10
 midpoint_year = 3.0
 steepness = 1.2
-status = "placeholder"
-source = "none: illustrative upper case"
+status = "sourced"
+source = "Goldman Sachs Research, August 2025: upper end of its 3-14% range. Tufts Digital Planet has a similar upper case (19.5 million jobs) but within 2-5 years (evidence/README.md)"
 
 # Job search after displacement.
 [reemployment]
 weekly_exit_rate = 0.039          # chance per week that an unemployed person finds work
 weekly_exit_rate_range = [0.039, 0.061]   # from mean duration (25.5 weeks) and from median duration (11.3 weeks)
-weekly_exit_rate_trained = 0.060  # same, after completing training: a guess
+weekly_exit_rate_trained = 0.039  # same, after training: no faster, see source
 status = "placeholder"
-source = "untrained rate: 1 / mean duration of unemployment, BLS LNS13008275, 12 months to November 2026 (data/bls/series.csv); the median (LNS13008276) implies a faster rate, so the chance of finding work falls with time and one constant rate is a simplification. Trained rate: none."
+source = "untrained rate: 1 / mean duration of unemployment, BLS LNS13008275, 12 months to November 2026 (data/bls/series.csv); the median (LNS13008276) implies a faster rate, so the chance of finding work falls with time and one constant rate is a simplification. Trained rate set equal to the untrained rate: the WIA experiment found no employment gain from publicly funded training over 30 months, and sector programmes raised pay rather than employment (evidence/README.md)."
 
 # Regular unemployment insurance, national averages.
 [unemployment_insurance]
@@ -63,14 +69,18 @@ first_payments = 5.07e6
 status = "sourced"
 source = "Labor Department report ETA 5159 (data/dol/ar5159_2015_on.csv) and BLS series LNS13000000, CES0500000011 (data/bls/series.csv). Check on the job-finding rate: 0.039 a week gives 16.5 paid weeks and 36% using up 26 weeks, against 15.9 and 41% observed."
 
-# Training programme, to be replaced by the training-plan numbers (AIWORK-10, AIWORK-11).
+# Training programme. Length is our design choice; the rest is what public programmes report.
 [training]
-weeks = 12
-cost_per_trainee = 8000.0
-take_up = 0.25                    # share of displaced workers who enrol
-completion_rate = 0.70
-status = "placeholder"
-source = "none: to be replaced by the costed training plan"
+weeks = 12                        # Workforce Pell allows at least 8 and fewer than 15 weeks
+cost_per_trainee = 4760.0
+cost_range = [2650.0, 15972.0]    # TAA cost per day x 84 days; TAA average for its 507-day courses
+take_up = 0.20                    # share of displaced workers who enrol
+take_up_range = [0.20, 0.50]
+completion_rate = 0.77
+completion_range = [0.70, 0.79]
+earnings_gain_range = [0.0, 0.34] # WIA experiment: none; sector programmes: 12% to 34%
+status = "sourced"
+source = "Cost: WIOA Dislocated Worker, PY 2024, training funds per participant trained, all course lengths (data/wioa). Take-up: 37,119 of 187,108 Dislocated Worker participants were trained, PY 2024; upper end is the WIA experiment, where about half enrolled. Both groups had already come to a job centre, so the share among all displaced workers may be lower. Completion: TAA FY 2023 76.9%, WIA experiment 79%, Workforce Pell minimum 70% (evidence/README.md)"
 
 # Which occupations count as retraining targets ("can work with AI").
 [targeting]
@@ -97,9 +107,9 @@ source = "rates from the bill texts; recipiency is a guess"
 
 # Training timing, for bills that pay income during training.
 [training_timing]
-enroll_week = 8                  # weeks unemployed before the course starts
-status = "placeholder"
-source = "none"
+enroll_week = 13                 # weeks unemployed before the course starts
+status = "sourced"
+source = "WIA experiment: a typical trainee enrolled near the end of the third month after entering the study. Counted from study entry, not from job loss, so the real wait may be longer (evidence/README.md)"
 
 # AI industry, tax bases. Press figures conflict; treat as order of magnitude.
 [ai_industry]

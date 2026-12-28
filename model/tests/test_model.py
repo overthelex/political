@@ -151,3 +151,15 @@ def test_observed_ui_figures_match_assumptions():
     assert o["months"] == 12
     for k in ("average_weekly_benefit", "average_weeks_paid", "exhaustion_rate", "recipiency_paid", "recipiency_claimed"):
         assert o[k] == pytest.approx(a[k], rel=0.01), k
+
+
+def test_scenario_intensity_matches_published_share():
+    a = data.load_assumptions()
+    occ = data.load_oews(data.find_oews())
+    ex = data.load_exposure(measure=a["exposure"]["measure"])
+    direct, rest = data.join(occ, ex)
+    pairs = direct + [(o, e) for o, e, _ in data.fill_missing(rest, ex, occ)[0]]
+    total = sum(o.employment for o in occ)
+    for name, s in a["scenarios"].items():
+        lost = sum(scenarios.displaced_by_year(scenarios.Scenario.from_assumptions(name, a), pairs))
+        assert lost / total == pytest.approx(s["displaced_share"], rel=0.005), name
